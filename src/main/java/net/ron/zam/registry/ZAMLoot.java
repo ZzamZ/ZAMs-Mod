@@ -42,8 +42,6 @@ public final class ZAMLoot {
             vanillaTable("chests/shipwreck_treasure")
     );
 
-    private ZAMLoot() {}
-
     public static void registerLoot() {
         ZAMMod.LOGGER.info("Registering Loot for {}", ZAMMod.MOD_ID);
 

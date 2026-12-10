@@ -392,7 +392,7 @@ public class CaseMenu extends AbstractContainerMenu {
 
     private static class ReadOnlySlot extends Slot {
         public ReadOnlySlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-            super(inventoryIn, index, xPosition, yPosition);
+            super(inventoryIn, index, xPosition, yPosition, Section.CONTAINER);
         }
 
         @Override

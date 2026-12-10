@@ -3,8 +3,8 @@ package net.ron.zam.util.tooltip;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.ron.zam.ZAMMod;
@@ -51,7 +51,7 @@ public final class RowItemsClientTooltip implements ClientTooltipComponent {
 
             boolean isCollected = (i < flags.size()) && Boolean.TRUE.equals(flags.get(i));
             if (isCollected) {
-                g.blit(RenderPipelines.GUI_TEXTURED, CHECKMARK_TEX, ix + 10, iy - 4, 0, 0, 8, 8, 8, 8);
+                g.blit(GuiPipeline.TEXTURED, CHECKMARK_TEX, ix + 10, iy - 4, 0, 0, 8, 8, 8, 8);
             }
         }
     }

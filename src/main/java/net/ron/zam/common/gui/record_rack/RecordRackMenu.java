@@ -35,8 +35,7 @@ public class RecordRackMenu extends AbstractContainerMenu {
         int y = 20;
 
         for (int slotIndex = 0; slotIndex < RACK_SLOTS; slotIndex++) {
-            this.addSlot(new Slot(rack, slotIndex, startX + slotIndex * 18, y) {
-
+            this.addSlot(new Slot(rack, slotIndex, startX + slotIndex * 18, y, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return isRackItem(stack);
@@ -51,12 +50,12 @@ public class RecordRackMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 52 + row * 18));
+                this.addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 52 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new Slot(inv, i, 8 + i * 18, 110));
+            this.addSlot(new Slot(inv, i, 8 + i * 18, 110, Slot.Section.HOTBAR));
         }
     }
 

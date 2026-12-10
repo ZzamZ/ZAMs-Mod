@@ -3,10 +3,10 @@ package net.ron.zam.common.gui.cases;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -143,18 +143,18 @@ public class CaseSelectionScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor gg) {
         this.extractTransparentBackground(gg);
 
         int guiX = getGuiX();
         int guiY = getGuiY();
 
-        gg.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiX, guiY, 0, 0, GUI_WIDTH, GUI_HEIGHT, 256, 256);
+        gg.blit(GuiPipeline.TEXTURED, TEXTURE, guiX, guiY, 0, 0, GUI_WIDTH, GUI_HEIGHT, 256, 256);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(gg, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
 
         renderItemsOverButtons(gg);
 

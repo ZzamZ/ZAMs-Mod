@@ -4,11 +4,11 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
@@ -79,9 +79,9 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor gfx) {
         extractTransparentBackground(gfx);
-        gfx.blit(RenderPipelines.GUI_TEXTURED, caseTexture, leftPos, topPos, 0, 0, imageWidth, banner.isEmpty() ? 184 : panelY(), 256, 256);
+        gfx.blit(GuiPipeline.TEXTURED, caseTexture, leftPos, topPos, 0, 0, imageWidth, banner.isEmpty() ? 184 : panelY(), 256, 256);
         for (int index = 0; index < menu.getLootItems().size(); index++) {
             var slot = menu.slots.get(index);
             gfx.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16,
@@ -89,7 +89,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
         }
         if (banner.isEmpty()) return;
         int panelTop = topPos + panelY();
-        gfx.blit(RenderPipelines.GUI_TEXTURED, COMPLETION_PANEL_TEXTURE, leftPos, panelTop,
+        gfx.blit(GuiPipeline.TEXTURED, COMPLETION_PANEL_TEXTURE, leftPos, panelTop,
                 0, 0, imageWidth, COMPLETION_PANEL_HEIGHT, 256, 256);
         int y = panelTop;
         gfx.text(font, Component.translatable("gui.zam.case.completion_reward"), leftPos + 60, y + 8, 0xFF404040, false);
@@ -139,7 +139,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
             int drawHeight = Math.round(clothHeight * scale);
             int left = x + (width - drawWidth) / 2;
             int top = y + (height - drawHeight) / 2;
-            gfx.blit(RenderPipelines.GUI_TEXTURED, texture, left, top,
+            gfx.blit(GuiPipeline.TEXTURED, texture, left, top,
                     minX, minY, drawWidth, drawHeight, clothWidth, clothHeight, textureWidth, textureHeight);
         }
     }
@@ -185,35 +185,37 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        this.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
-        this.extractCarriedItem(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        this.extractContents(guiGraphics);
 
-        int titleX = this.leftPos + (this.imageWidth / 2) - (this.font.width(this.title) / 2);
-        guiGraphics.text(this.font, this.title, titleX, this.topPos + 6, 0x404040, false);
+        guiGraphics.pose().pushMatrix();
+        guiGraphics.pose().translate(this.leftPos, this.topPos);
+
+        for (Slot slot : this.menu.slots) {
+            extractRewardOverlay(guiGraphics, slot);
+        }
+
+        guiGraphics.pose().popMatrix();
+
+        this.extractCarriedItem(guiGraphics);
+
+        int titleX = this.leftPos + (this.imageWidth - this.font.width(this.title)) / 2;
+        guiGraphics.text(this.font, this.title, titleX, this.topPos + 6, 0xFF404040, false);
 
         if (showMessage && !message.getString().isEmpty()) {
             drawCenteredMessage(guiGraphics, message);
         }
 
-        if (!renderGoldTooltipWithPreview(guiGraphics, mouseX, mouseY)) {
-            this.extractTooltip(guiGraphics, mouseX, mouseY);
-        }
+        this.renderGoldTooltipWithPreview(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
-    @Override
-    protected void extractSlot(GuiGraphicsExtractor guiGraphics, Slot slot, int i, int j) {
-        super.extractSlot(guiGraphics, slot, i, j);
+    private void extractRewardOverlay(GuiGraphicsExtractor guiGraphics, Slot slot) {
         ItemStack itemstack = slot.getItem();
         boolean showCheckmark = false;
+
         if (itemstack.has(DataComponents.LORE)) {
-            List<Component> loreLines = itemstack.get(DataComponents.LORE).lines();
-            for (Component line : loreLines) {
-                if (line.getString().contains("✔")) {
-                    showCheckmark = true;
-                    break;
-                }
-            }
+            showCheckmark = itemstack.get(DataComponents.LORE).lines().stream()
+                    .anyMatch(line -> line.getString().contains("✔"));
         }
 
         int rewardIndex = this.menu.slots.indexOf(slot);
@@ -221,16 +223,14 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
             RarityItem reward = this.menu.getLootItems().get(rewardIndex);
             CaseCollectionComponent collection = itemstack.get(ZAMComponents.CASE_COLLECTION);
             if (reward.cyclesPreview() && collection != null) {
-                List<Boolean> flags = collection.collected();
-                showCheckmark = flags.stream().anyMatch(Boolean.TRUE::equals);
+                showCheckmark = collection.collected().stream().anyMatch(Boolean.TRUE::equals);
             }
         }
 
         renderChoiceWipe(guiGraphics, slot);
 
         if (showCheckmark) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CHECKMARK_TEXTURE, slot.x + 10, slot.y - 4, 0, 0, 8, 8, 8,
-                    8);
+            guiGraphics.blit(GuiPipeline.TEXTURED, CHECKMARK_TEXTURE, slot.x + 10, slot.y - 4, 0, 0, 8, 8, 8, 8);
         }
     }
 
@@ -263,7 +263,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
                 int distance = x + y - diagonal;
                 if (distance > -CHOICE_SHINE_WIDTH && distance <= 0 &&
                         (isOpaque(oldSprite, x, y) || isOpaque(newSprite, x, y))) {
-                    graphics.fill(RenderPipelines.GUI, slot.x + x, slot.y + y, slot.x + x + 1, slot.y + y + 1,
+                    graphics.fill(slot.x + x, slot.y + y, slot.x + x + 1, slot.y + y + 1,
                             0xFFFFFFFF);
                 }
             }
@@ -276,7 +276,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
             if (bottom <= 0)
                 continue;
 
-            graphics.fill(RenderPipelines.GUI, slot.x + x, slot.y, slot.x + x + 1, slot.y + bottom, backgroundColor);
+            graphics.fill(slot.x + x, slot.y, slot.x + x + 1, slot.y + bottom, backgroundColor);
             graphics.enableScissor(slot.x + x, slot.y, slot.x + x + 1, slot.y + bottom);
             graphics.item(stack, slot.x, slot.y);
             graphics.disableScissor();
@@ -334,7 +334,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
     }
 
     private boolean renderGoldTooltipWithPreview(GuiGraphicsExtractor gfx, int mouseX, int mouseY) {
-        Slot hovered = this.hoveredSlot;
+        Slot hovered = findHoveredRewardSlot(mouseX, mouseY);
         if (hovered == null || !hovered.hasItem())
             return false;
 
@@ -426,9 +426,22 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
             out.add(new RowItemsClientTooltip(new RowItemsTooltip(row, flags, haveVal > 0 && totalVal > 0)));
         }
 
-        gfx.tooltip(this.font, out, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+        gfx.tooltip(this.font, out, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
 
         return true;
+    }
+
+    private Slot findHoveredRewardSlot(int mouseX, int mouseY) {
+        for (Slot slot : this.menu.slots) {
+            int x = this.leftPos + slot.x;
+            int y = this.topPos + slot.y;
+
+            if (slot.isActive() && mouseX >= x - 1 && mouseX < x + 17
+                    && mouseY >= y - 1 && mouseY < y + 17) {
+                return slot;
+            }
+        }
+        return null;
     }
 
     @Override

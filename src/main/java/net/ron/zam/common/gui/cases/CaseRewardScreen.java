@@ -2,9 +2,10 @@ package net.ron.zam.common.gui.cases;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -84,18 +85,18 @@ public class CaseRewardScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gg, int mouseX, int mouseY, float pt) {
+    public void extractBackground(GuiGraphicsExtractor gg) {
         this.extractTransparentBackground(gg);
 
         int x = (this.width - 176) / 2;
         int y = (this.height - 78) / 2;
 
-        gg.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, 176, 78, 256, 256);
+        gg.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, 176, 78, 256, 256);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gg, int mouseX, int mouseY, float pt) {
-        super.extractRenderState(gg, mouseX, mouseY, pt);
+    public void extractRenderState(GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
 
         int screenWidth = this.width;
         int screenHeight = this.height;

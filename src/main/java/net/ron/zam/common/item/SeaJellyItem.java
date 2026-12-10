@@ -2,7 +2,9 @@ package net.ron.zam.common.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -50,8 +52,7 @@ public class SeaJellyItem extends AirTimeIncreasingItem {
 
             serverLevel.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.35, 0.25, 0.35, 0.06);
 
-            serverLevel.playSound(null, pos, SoundEvents.WET_GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
-
+            serverLevel.playSound(null, pos, SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wet_grass.place")), SoundSource.BLOCKS, 1.0F, 1.0F);
             Player player = context.getPlayer();
 
                 if (!player.getAbilities().instabuild) {
@@ -82,7 +83,7 @@ public class SeaJellyItem extends AirTimeIncreasingItem {
                     copperGolem.getBbWidth() * 0.6, copperGolem.getBbHeight() * 0.4, copperGolem.getBbWidth() * 0.6, 0.03);
             serverLevel.sendParticles(ParticleTypes.SPLASH, copperGolem.getX(), copperGolem.getY() + copperGolem.getBbHeight() * 0.5, copperGolem.getZ(), 12,
                     copperGolem.getBbWidth() * 0.5, copperGolem.getBbHeight() * 0.35, copperGolem.getBbWidth() * 0.5, 0.06);
-            serverLevel.playSound(null, copperGolem.blockPosition(), SoundEvents.WET_GRASS_PLACE, SoundSource.NEUTRAL, 1.0F, 1.0F);
+            serverLevel.playSound(null, copperGolem.blockPosition(), SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wet_grass.place")), SoundSource.NEUTRAL, 1.0F, 1.0F);
 
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);

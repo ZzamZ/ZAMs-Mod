@@ -1,5 +1,6 @@
 package net.ron.zam.util;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -33,6 +34,6 @@ public final class FishingRodSounds {
             return Optional.empty();
 
         return cosmetic.patternDefinition().flatMap(sound).flatMap(BuiltInRegistries.SOUND_EVENT::get).map(
-                holder -> holder.value());
+                Holder.Reference::value);
     }
 }

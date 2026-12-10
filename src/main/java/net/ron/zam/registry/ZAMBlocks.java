@@ -10,7 +10,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -46,44 +47,65 @@ public final class ZAMBlocks {
     public static final CompletionBannerBlock STARDEW_VALLEY_COMPLETION_BANNER = completionBanner("stardew_valley_completion_banner", "Stardew Valley");
     public static final CompletionBannerBlock UNDERTALE_COMPLETION_BANNER = completionBanner("undertale_completion_banner", "Undertale");
 
-    public static final Block SEA_JELLY_BLOCK = registerBlock("sea_jelly_block", properties -> new SeaJellyBlock(properties.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).lightLevel(state -> 15).sound(SoundType.FROGLIGHT)));
-    public static final Block MARINERS_FORTUNE = registerBlock("mariners_fortune", properties -> new MarinersFortuneChestBlock(() -> ZAMBlockEntities.MARINERS_FORTUNE_CHEST, properties.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL)), (block, properties) -> new BlockItem(block, properties.rarity(Rarity.RARE)));
-    public static final Block SAND_PATH = registerBlock("sand_path", properties -> new SandPathBlock(properties.mapColor(MapColor.SAND).strength(0.25F).sound(SoundType.SAND).instrument(NoteBlockInstrument.SNARE).pushReaction(PushReaction.POPPED)));
+    public static final Block SEA_JELLY_BLOCK = registerBlock("sea_jelly_block", properties -> new SeaJellyBlock(properties.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).lightLevel(state -> 15).sound(BlockSoundSets.FROGLIGHT)));
+    public static final Block MARINERS_FORTUNE = registerBlock("mariners_fortune", properties -> new MarinersFortuneChestBlock(() -> ZAMBlockEntities.MARINERS_FORTUNE_CHEST, properties.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)), (block, properties) -> new BlockItem(block, properties.rarity(Rarity.RARE)));
+    public static final Block SAND_PATH = registerBlock("sand_path", properties -> new SandPathBlock(properties.mapColor(MapColor.SAND).strength(0.25F).sound(BlockSoundSets.SAND).instrument(NoteBlockInstrument.SNARE).pushReaction(PushReaction.POPPED)));
 
-    public static final Block OAK_RECORD_RACK = recordRack("oak_record_rack", SoundType.WOOD);
-    public static final Block SPRUCE_RECORD_RACK = recordRack("spruce_record_rack", SoundType.WOOD);
-    public static final Block BIRCH_RECORD_RACK = recordRack("birch_record_rack", SoundType.WOOD);
-    public static final Block DARK_OAK_RECORD_RACK = recordRack("dark_oak_record_rack", SoundType.WOOD);
-    public static final Block MANGROVE_RECORD_RACK = recordRack("mangrove_record_rack", SoundType.WOOD);
-    public static final Block CHERRY_RECORD_RACK = recordRack("cherry_record_rack", SoundType.CHERRY_WOOD);
-    public static final Block JUNGLE_RECORD_RACK = recordRack("jungle_record_rack", SoundType.WOOD);
-    public static final Block ACACIA_RECORD_RACK = recordRack("acacia_record_rack", SoundType.WOOD);
-    public static final Block CRIMSON_RECORD_RACK = recordRack("crimson_record_rack", SoundType.NETHER_WOOD);
-    public static final Block BAMBOO_RECORD_RACK = recordRack("bamboo_record_rack", SoundType.BAMBOO_WOOD);
-    public static final Block WARPED_RECORD_RACK = recordRack("warped_record_rack", SoundType.NETHER_WOOD);
-    public static final Block PALE_OAK_RECORD_RACK = recordRack("pale_oak_record_rack", SoundType.WOOD);
-    public static final Block POPLAR_RECORD_RACK = recordRack("poplar_record_rack", SoundType.WOOD);
+    public static final Block OAK_RECORD_RACK = recordRack("oak_record_rack", BlockSoundSets.WOOD);
+    public static final Block SPRUCE_RECORD_RACK = recordRack("spruce_record_rack", BlockSoundSets.WOOD);
+    public static final Block BIRCH_RECORD_RACK = recordRack("birch_record_rack", BlockSoundSets.WOOD);
+    public static final Block DARK_OAK_RECORD_RACK = recordRack("dark_oak_record_rack", BlockSoundSets.WOOD);
+    public static final Block MANGROVE_RECORD_RACK = recordRack("mangrove_record_rack", BlockSoundSets.WOOD);
+    public static final Block CHERRY_RECORD_RACK = recordRack("cherry_record_rack", BlockSoundSets.CHERRY_WOOD);
+    public static final Block JUNGLE_RECORD_RACK = recordRack("jungle_record_rack", BlockSoundSets.WOOD);
+    public static final Block ACACIA_RECORD_RACK = recordRack("acacia_record_rack", BlockSoundSets.WOOD);
+    public static final Block CRIMSON_RECORD_RACK = recordRack("crimson_record_rack", BlockSoundSets.NETHER_WOOD);
+    public static final Block BAMBOO_RECORD_RACK = recordRack("bamboo_record_rack", BlockSoundSets.BAMBOO_WOOD);
+    public static final Block WARPED_RECORD_RACK = recordRack("warped_record_rack", BlockSoundSets.NETHER_WOOD);
+    public static final Block PALE_OAK_RECORD_RACK = recordRack("pale_oak_record_rack", BlockSoundSets.WOOD);
+    public static final Block POPLAR_RECORD_RACK = recordRack("poplar_record_rack", BlockSoundSets.WOOD);
 
-    public static final ColorCollection<FairyLanternBlock> FAIRY_LANTERNS = ColorCollection.VALUES.map(color -> fairyLantern(color.getSerializedName() + "_fairy_lantern", color == DyeColor.WHITE ? MapColor.TERRACOTTA_BROWN : color.getMapColor()));
+    public static final ColorCollection<FairyLanternBlock> FAIRY_LANTERNS = ColorCollection.VALUES.map(color -> fairyLantern(color.getSerializedName() + "_fairy_lantern", color == DyeColor.WHITE ? MapColor.TERRACOTTA_BROWN : getMapColor(color)));
 
     public static List<CompletionBannerBlock> completionBanners() {
         return List.copyOf(COMPLETION_BANNERS);
     }
 
     private static CompletionBannerBlock completionBanner(String name, String collection) {
-        CompletionBannerBlock banner = registerBlock(name, properties -> new CompletionBannerBlock(properties.mapColor(MapColor.WOOL).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)),
+        CompletionBannerBlock banner = registerBlock(name, properties -> new CompletionBannerBlock(properties.mapColor(MapColor.WOOL).strength(1.0F).sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)),
                 (block, properties) -> new CompletionBannerItem(block, collection, properties.rarity(Rarity.EPIC)));
         COMPLETION_BANNERS.add(banner);
         return banner;
     }
 
-    private static RecordRackBlock recordRack(String name, SoundType sound) {
+    private static Block recordRack(String name, ResourceKey<BlockSoundSet> sound) {
         return registerBlock(name, properties -> new RecordRackBlock(properties.strength(1.0F).sound(sound)));
     }
 
     private static FairyLanternBlock fairyLantern(String name, MapColor color) {
         return registerBlock(name, properties -> new FairyLanternBlock(properties.mapColor(color).strength(2.0F, 3.0F)
                 .sound(ZAMSoundTypes.FAIRY_LANTERN).lightLevel(state -> 15)));
+    }
+
+    private static MapColor getMapColor(DyeColor color) {
+        return switch (color) {
+            case WHITE -> MapColor.SNOW;
+            case ORANGE -> MapColor.COLOR_ORANGE;
+            case MAGENTA -> MapColor.COLOR_MAGENTA;
+            case LIGHT_BLUE -> MapColor.COLOR_LIGHT_BLUE;
+            case YELLOW -> MapColor.COLOR_YELLOW;
+            case LIME -> MapColor.COLOR_LIGHT_GREEN;
+            case PINK -> MapColor.COLOR_PINK;
+            case GRAY -> MapColor.COLOR_GRAY;
+            case LIGHT_GRAY -> MapColor.COLOR_LIGHT_GRAY;
+            case CYAN -> MapColor.COLOR_CYAN;
+            case PURPLE -> MapColor.COLOR_PURPLE;
+            case BLUE -> MapColor.COLOR_BLUE;
+            case BROWN -> MapColor.COLOR_BROWN;
+            case GREEN -> MapColor.COLOR_GREEN;
+            case RED -> MapColor.COLOR_RED;
+            case BLACK -> MapColor.COLOR_BLACK;
+        };
     }
 
     private static <T extends Block> T registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, T> factory) {

@@ -3,9 +3,9 @@ package net.ron.zam.util.tooltip;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -96,7 +96,7 @@ public class RecordSleeveClientTooltip implements ClientTooltipComponent {
             for (int c = 0; c < colsThisRow; c++) {
                 int cellX = x + GRID_X_SHIFT + (startCol + c) * SLOT;
                 int cellY = y + displayRow * SLOT;
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, cellX, cellY, SLOT, SLOT);
+                g.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, cellX, cellY, SLOT, SLOT);
             }
         }
 
@@ -145,7 +145,7 @@ public class RecordSleeveClientTooltip implements ClientTooltipComponent {
             ClientTooltipComponent ctc = ClientTooltipComponent.create(line.getVisualOrderText());
 
             g.tooltip(font, List.of(ctc), centerX - textW / 2, y - 15, DefaultTooltipPositioner.INSTANCE,
-                    sel.get(DataComponents.TOOLTIP_STYLE), true);
+                    sel.get(DataComponents.TOOLTIP_STYLE), 1);
         }
     }
 

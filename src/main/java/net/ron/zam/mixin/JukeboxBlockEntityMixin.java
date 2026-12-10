@@ -51,6 +51,13 @@ public abstract class JukeboxBlockEntityMixin implements RecordSleeveJukeboxExte
         zam$recordSleevePlaying = stack.getItem() instanceof RecordSleeveItem && !zam$getSleeveDiscs(stack).isEmpty();
     }
 
+    @Inject(method = "canPlaceItem", at = @At("HEAD"), cancellable = true)
+    private void zam$allowRecordSleeve(int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (stack.getItem() instanceof RecordSleeveItem) {
+            cir.setReturnValue(getTheItem().isEmpty() && !zam$getSleeveDiscs(stack).isEmpty());
+        }
+    }
+
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void zam$savePlaybackState(ValueOutput output, CallbackInfo ci) {
         JukeboxBlockEntity jukebox = (JukeboxBlockEntity) (Object) this;
@@ -74,7 +81,7 @@ public abstract class JukeboxBlockEntityMixin implements RecordSleeveJukeboxExte
         zam$recordSleevePlaying = insertedItem.getItem() instanceof RecordSleeveItem && zam$restartPending;
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = "tickWithRecord", at = @At("TAIL"))
     private static void zam$tickPlayback(Level level, BlockPos pos, BlockState state, JukeboxBlockEntity jukebox, CallbackInfo ci) {
         if (!(jukebox instanceof RecordSleeveJukeboxExtension extension)) {
             return;

@@ -1,8 +1,8 @@
 package net.ron.zam.common.gui.cases;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
@@ -178,7 +178,7 @@ public class CaseSpinScreen extends Screen {
             if (itemX + itemSize <= leftBound || itemX >= rightBound)
                 continue;
             RarityItem rarityItem = displayedItems.get((startIndex + i) % displayedItems.size());
-            gui.fill(RenderPipelines.GUI, (int) itemX, y - 1, (int) (itemX + 16), y + 17, getRarityColor(rarityItem.getRarity()));
+            gui.fill((int) itemX, y - 1, (int) (itemX + 16), y + 17, getRarityColor(rarityItem.getRarity()));
             ItemStack display = rarityItem.getAnimatedDisplayStack(this.tickCounter, CHOICE_PREVIEW_TICKS);
             gui.item(display, (int) itemX, y);
             gui.itemDecorations(this.font, display, (int) itemX, y);
@@ -205,7 +205,7 @@ public class CaseSpinScreen extends Screen {
             if (bottom <= 0)
                 continue;
 
-            graphics.fill(RenderPipelines.GUI, itemX + x, itemY, itemX + x + 1, itemY + bottom,
+            graphics.fill(itemX + x, itemY, itemX + x + 1, itemY + bottom,
                     getRarityColor(reward.getRarity()));
             graphics.enableScissor(itemX + x, itemY, itemX + x + 1, itemY + bottom);
             graphics.item(newStack, itemX, itemY);
@@ -219,7 +219,7 @@ public class CaseSpinScreen extends Screen {
                 int distance = x + y - diagonal;
                 if (distance > -CHOICE_SHINE_WIDTH && distance <= 0 &&
                         (isOpaque(oldSprite, x, y) || isOpaque(newSprite, x, y))) {
-                    graphics.fill(RenderPipelines.GUI, itemX + x, itemY + y, itemX + x + 1, itemY + y + 1, 0xFFFFFFFF);
+                    graphics.fill(itemX + x, itemY + y, itemX + x + 1, itemY + y + 1, 0xFFFFFFFF);
                 }
             }
         }
@@ -239,8 +239,8 @@ public class CaseSpinScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(gui, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor gui) {
+        super.extractRenderState(gui);
 
         int screenWidth = this.width;
         int screenHeight = this.height;
@@ -259,7 +259,7 @@ public class CaseSpinScreen extends Screen {
         renderScrollingItems(gui, x, y + 23);
         gui.disableScissor();
 
-        gui.fill(RenderPipelines.GUI, x + 88, y + 22, x + 89, y + 41, 0xFF555555);
+        gui.fill(x + 88, y + 22, x + 89, y + 41, 0xFF555555);
 
         RarityItem selected = getSelectedReward();
         ItemStack stack = selected.getAnimatedDisplayStack(this.tickCounter, CHOICE_PREVIEW_TICKS);
@@ -274,13 +274,13 @@ public class CaseSpinScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor gui) {
         this.extractTransparentBackground(gui);
 
         int x = (this.width - 176) / 2;
         int y = (this.height - 78) / 2;
 
-        gui.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, 176, 78, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, 176, 78, 256, 256);
     }
 
     @Override

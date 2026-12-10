@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 public record RandomItemFromTag(TagKey<Item> tag) implements LootItemFunction {
@@ -15,6 +16,10 @@ public record RandomItemFromTag(TagKey<Item> tag) implements LootItemFunction {
     @Override
     public MapCodec<RandomItemFromTag> codec() {
         return CODEC;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

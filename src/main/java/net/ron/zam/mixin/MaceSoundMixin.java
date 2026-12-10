@@ -18,11 +18,18 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(MaceItem.class)
 public abstract class MaceSoundMixin {
-    @WrapOperation(method = "hurtEnemy", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
-    private void zam$playCosmeticSmash(ServerLevel level, Entity source, double x, double y, double z, SoundEvent sound, SoundSource category, float volume, float pitch, Operation<Void> original, ItemStack mace, LivingEntity target, LivingEntity attacker) {
+    @WrapOperation(method = "hurtEnemy", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"))
+    private void zam$playCosmeticSmash(ServerLevel level, Entity source, double x, double y, double z, SoundEvent sound, SoundSource category, Operation<Void> original, ItemStack mace, LivingEntity target, LivingEntity attacker) {
         var cosmetic = mace.get(ZAMComponents.APPLIED_COSMETIC);
         SoundEvent replacement = cosmetic == null ? sound : cosmetic.patternDefinition()
-                .flatMap(CosmeticPatternComponent::attackSound).flatMap(BuiltInRegistries.SOUND_EVENT::get).map(Holder.Reference::value).orElse(sound);
-        original.call(level, source, x, y, z, replacement, category, replacement != sound ? 1.0F : volume, replacement != sound ? 1.0F : pitch);
+                .flatMap(CosmeticPatternComponent::attackSound)
+                .flatMap(BuiltInRegistries.SOUND_EVENT::get)
+                .map(Holder.Reference::value).orElse(sound);
+
+        if (replacement != sound) {
+            level.playSound(source, x, y, z, replacement, category, 1.0F, 1.0F);
+        } else {
+            original.call(level, source, x, y, z, sound, category);
+        }
     }
 }

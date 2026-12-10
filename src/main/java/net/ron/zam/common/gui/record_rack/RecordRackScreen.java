@@ -1,8 +1,8 @@
 package net.ron.zam.common.gui.record_rack;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,15 +18,14 @@ public class RecordRackScreen extends AbstractContainerScreen<RecordRackMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(gui, mouseX, mouseY, partialTick);
-        this.extractTooltip(gui, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor gui) {
+        super.extractRenderState(gui);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor gui) {
         this.extractTransparentBackground(gui);
-        gui.blit(RenderPipelines.GUI_TEXTURED, TEX, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight,
+        gui.blit(GuiPipeline.TEXTURED, TEX, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight,
                 256, 256);
     }
 

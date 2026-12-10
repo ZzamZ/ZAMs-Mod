@@ -4,8 +4,8 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import java.io.IOException;
 
@@ -61,7 +61,7 @@ public final class CompletionBannerClientTooltip implements ClientTooltipCompone
 
     @Override
     public void extractImage(Font font, int x, int y, int tooltipZ, int packedLight, GuiGraphicsExtractor graphics) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, data.texture(), x, y + PADDING,
+        graphics.blit(GuiPipeline.TEXTURED, data.texture(), x, y + PADDING,
                 sourceX, 0, width, height, sourceWidth, textureHeight, textureWidth, textureHeight);
     }
 }
