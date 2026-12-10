@@ -8,9 +8,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.ron.zam.common.item.RecordSleeveItem;
 import net.ron.zam.util.musicbox.PlayableRecord;
 import net.ron.zam.util.musicbox.SoundTracker;
@@ -162,24 +160,11 @@ public class MusicBoxClientTooltip implements ClientTooltipComponent {
     }
 
     private static Component getDiscDescriptionOrName(ItemStack stack) {
-        if (stack.has(DataComponents.JUKEBOX_PLAYABLE)) {
-            Minecraft minecraft = Minecraft.getInstance();
-            Item.TooltipContext context =
-                    minecraft.level != null ? Item.TooltipContext.of(minecraft.level) : Item.TooltipContext.EMPTY;
-            TooltipFlag flag = minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL;
-            List<Component> lines = stack.getTooltipLines(context, minecraft.player, flag);
-            Component discLine = null;
+        var playable = stack.get(DataComponents.JUKEBOX_PLAYABLE);
 
-            if (lines.size() >= 3) {
-                discLine = lines.get(2);
-            } else if (lines.size() >= 2) {
-                discLine = lines.get(1);
-            }
-
-            if (discLine != null && !discLine.getString().isEmpty()) {
-
-                return discLine.copy().withStyle(stack.getRarity().color());
-            }
+        if (playable != null) {
+            return playable.song().value().description().copy()
+                    .withStyle(stack.getRarity().color());
         }
 
         return stack.getHoverName().copy().withStyle(stack.getRarity().color());

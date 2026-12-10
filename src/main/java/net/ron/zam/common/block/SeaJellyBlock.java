@@ -1,7 +1,9 @@
 package net.ron.zam.common.block;
 
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -26,12 +28,14 @@ public class SeaJellyBlock extends Block {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-
         if (!stack.is(Items.SHEARS)) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
 
         if (level instanceof ServerLevel) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
+            }
 
             popResource(level, pos, new ItemStack(ZAMItems.SEA_JELLY));
 

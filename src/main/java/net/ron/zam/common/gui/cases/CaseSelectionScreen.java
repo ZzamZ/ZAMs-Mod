@@ -110,13 +110,15 @@ public class CaseSelectionScreen extends Screen {
         }
     }
 
-    private static Component choiceTitle(ItemStack reward) {
+    private Component choiceTitle(ItemStack reward) {
         var playable = reward.get(DataComponents.JUKEBOX_PLAYABLE);
-        if (playable != null) {
-            return playable.song().value().description();
-        }
-        return CosmeticPreview.displayStack(reward).getHoverName();
+
+        Component title = playable != null ? playable.song().value().description()
+                : CosmeticPreview.displayStack(reward).getHoverName();
+
+        return title.copy().withColor(this.rarity.getColor() & 0xFFFFFF);
     }
+
     private void selectItem(int index) {
         this.selectedIndex = index;
         if (this.claimButton != null) {

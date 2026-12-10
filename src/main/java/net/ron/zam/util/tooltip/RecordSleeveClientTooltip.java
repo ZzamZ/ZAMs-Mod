@@ -1,6 +1,5 @@
 package net.ron.zam.util.tooltip;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -9,9 +8,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -150,26 +147,11 @@ public class RecordSleeveClientTooltip implements ClientTooltipComponent {
     }
 
     private static Component getDiscDescriptionOrName(ItemStack stack) {
-        if (stack.has(DataComponents.JUKEBOX_PLAYABLE)) {
-            Minecraft mc = Minecraft.getInstance();
+        var playable = stack.get(DataComponents.JUKEBOX_PLAYABLE);
 
-            Item.TooltipContext ctx = mc.level != null ? Item.TooltipContext.of(mc.level) : Item.TooltipContext.EMPTY;
-
-            TooltipFlag flag = mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL;
-
-            List<Component> lines = stack.getTooltipLines(ctx, mc.player, flag);
-
-            Component discLine = null;
-
-            if (lines.size() >= 3) {
-                discLine = lines.get(2);
-            } else if (lines.size() >= 2) {
-                discLine = lines.get(1);
-            }
-
-            if (discLine != null && !discLine.getString().isEmpty()) {
-                return discLine.copy().withStyle(stack.getRarity().color());
-            }
+        if (playable != null) {
+            return playable.song().value().description().copy()
+                    .withStyle(stack.getRarity().color());
         }
 
         return stack.getHoverName().copy().withStyle(stack.getRarity().color());

@@ -15,8 +15,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -33,10 +35,7 @@ import net.ron.zam.util.tooltip.RowItemsClientTooltip;
 import net.ron.zam.util.tooltip.RowItemsTooltip;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
+import java.util.*;
 import java.util.regex.Pattern;
 
 public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
@@ -196,7 +195,6 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
         }
 
         guiGraphics.pose().popMatrix();
-
         this.extractCarriedItem(guiGraphics);
 
         int titleX = this.leftPos + (this.imageWidth - this.font.width(this.title)) / 2;
@@ -361,8 +359,8 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
         List<Component> base = robustTooltipLines(stack);
         int totalFromPool = Math.max(1, pool.size());
 
-        List<ClientTooltipComponent> out = new ArrayList<>(base.size() + 3);
-        Integer have = null, total = null;
+        List<FormattedCharSequence> out = new ArrayList<>(base.size() + 3);
+        Optional<TooltipComponent> preview = Optional.empty();        Integer have = null, total = null;
 
         for (Component c : base) {
             String raw = c.getString();
@@ -385,7 +383,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
                 if (lower.startsWith("collected"))
                     continue;
             }
-            out.add(ClientTooltipComponent.create(c.getVisualOrderText()));
+            out.add(c.getVisualOrderText());
         }
 
         int haveVal = (have != null) ? have : 0;
@@ -408,8 +406,7 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
         if (haveVal > 0 && totalVal > 0) {
             String collectedText = totalVal > 1 ? "Collected: " + haveVal + "/" + totalVal + " ✔" : "Collected ✔";
             Component green = Component.literal(collectedText).withStyle(net.minecraft.ChatFormatting.GREEN);
-            var collectedComp = ClientTooltipComponent.create(green.getVisualOrderText());
-            out.add(collectedComp);
+            out.add(green.getVisualOrderText());
         }
 
         int cap = Math.min(5, pool.size());
@@ -423,10 +420,10 @@ public class CaseScreen extends AbstractContainerScreen<CaseMenu> {
                 row.add(CosmeticPreview.displayStack(s));
                 flags.add(i < syncedFlags.size() && Boolean.TRUE.equals(syncedFlags.get(i)));
             }
-            out.add(new RowItemsClientTooltip(new RowItemsTooltip(row, flags, haveVal > 0 && totalVal > 0)));
-        }
 
-        gfx.tooltip(this.font, out, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
+            preview = Optional.of(new RowItemsTooltip(row, flags, haveVal > 0 && totalVal > 0));        }
+
+        gfx.setTooltipForNextFrame(this.font, out, preview, DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, true, null, preview.isPresent() ? out.size() : 0);
 
         return true;
     }

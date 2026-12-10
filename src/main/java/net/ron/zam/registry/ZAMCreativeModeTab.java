@@ -26,7 +26,7 @@ public final class ZAMCreativeModeTab {
 
             var discs = ZAMItems.collectionDiscs();
             if (!discs.isEmpty()) {
-                output.insertAfter(Items.MUSIC_DISC_BOUNCE, discs.toArray(Item[]::new));
+                output.insertAfter(Items.MUSIC_DISC_FLURRY, discs.toArray(Item[]::new));
             }
         });
 

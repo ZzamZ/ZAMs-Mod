@@ -57,6 +57,11 @@ public class ZAMModClient implements ClientModInitializer {
             if (data instanceof CompletionBannerTooltip banner) {
                 return new CompletionBannerClientTooltip(banner);
             }
+
+            if (data instanceof RowItemsTooltip row) {
+                return new RowItemsClientTooltip(row);
+            }
+
             return null;
         });
 
