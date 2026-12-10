@@ -5,8 +5,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -29,12 +32,12 @@ import net.ron.zam.util.tooltip.*;
 public class ZAMModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(ZAMMenuTypes.CASE, CaseScreen::new);
-        MenuScreens.register(ZAMMenuTypes.RECORD_RACK, RecordRackScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>)BuiltInClientRegistries.MENU_SCREEN, ZAMMenuTypes.CASE, CaseScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>)BuiltInClientRegistries.MENU_SCREEN,ZAMMenuTypes.RECORD_RACK, RecordRackScreen::new);
 
-        BlockEntityRenderers.register(ZAMBlockEntities.COMPLETION_BANNER, CompletionBannerRenderer::new);
-        BlockEntityRenderers.register(ZAMBlockEntities.RECORD_RACK, RecordRackBlockEntityRenderer::new);
-        BlockEntityRenderers.register(ZAMBlockEntities.MARINERS_FORTUNE_CHEST, MarinersFortuneChestRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,ZAMBlockEntities.COMPLETION_BANNER, CompletionBannerRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,ZAMBlockEntities.RECORD_RACK, RecordRackBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,ZAMBlockEntities.MARINERS_FORTUNE_CHEST, MarinersFortuneChestRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(ZAMModelLayers.COMPLETION_BANNER, CompletionBannerModel::createBodyLayer);
 
