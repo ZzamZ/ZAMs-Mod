@@ -2,6 +2,7 @@ package net.ron.zam.common.block.record_rack;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -92,7 +93,7 @@ public class RecordRackBlockEntity extends BlockEntity implements WorldlyContain
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveWithoutMetadata(provider);
     }
 
