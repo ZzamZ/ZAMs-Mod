@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -37,9 +38,9 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 fairyLanternRecipes(output);
 
-                trimSmithing(ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE, ZAMTrimPatterns.CREST, ResourceKey.create(Registries.RECIPE, ZAMMod.id("crest_smithing_trim")));
-                trimSmithing(ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE, ZAMTrimPatterns.DWELLER, ResourceKey.create(Registries.RECIPE, ZAMMod.id("dweller_smithing_trim")));
-                trimSmithing(ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE, ZAMTrimPatterns.FROSTY, ResourceKey.create(Registries.RECIPE, ZAMMod.id("frosty_smithing_trim")));
+                trimSmithing(BuiltInRegistries.ITEM.getResourceKey(ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE).orElseThrow(), ZAMTrimPatterns.CREST, ResourceKey.create(Registries.RECIPE, ZAMMod.id("crest_smithing_trim")));
+                trimSmithing(BuiltInRegistries.ITEM.getResourceKey(ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE).orElseThrow(), ZAMTrimPatterns.DWELLER, ResourceKey.create(Registries.RECIPE, ZAMMod.id("dweller_smithing_trim")));
+                trimSmithing(BuiltInRegistries.ITEM.getResourceKey(ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE).orElseThrow(), ZAMTrimPatterns.FROSTY, ResourceKey.create(Registries.RECIPE, ZAMMod.id("frosty_smithing_trim")));
 
                 shapeless(RecipeCategory.MISC, ZAMItems.CASE_KEY)
                         .requires(Items.DIAMOND)
