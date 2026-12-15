@@ -8,6 +8,11 @@
   "item.zam.music_box": "Music Box",
   "item.zam.record_sleeve": "Record Sleeve",
 
+  "item.zam.elder_pine_boat": "Elder Pine Boat",
+  "item.zam.elder_pine_chest_boat": "Elder Pine Boat with Chest",
+  "item.zam.elder_pine_sign": "Elder Pine Sign",
+  "item.zam.elder_pine_hanging_sign": "Elder Pine Hanging Sign",
+
   "item.zam.gold_icon": "Legendary Cosmetic Pattern",
   "item.zam.red_icon": "Epic Cosmetic Pattern",
 
@@ -611,6 +616,9 @@
   "block.zam.poplar_record_rack": "Poplar Record Rack",
   "block.zam.elder_pine_record_rack": "Elder Pine Record Rack",
 
+  "block.zam.dream_catcher": "Dream Catcher",
+  "block.zam.carved_wing": "Carved Wing",
+
   "block.zam.white_fairy_lantern": "White Fairy Lantern",
   "block.zam.light_gray_fairy_lantern": "Light Gray Fairy Lantern",
   "block.zam.gray_fairy_lantern": "Gray Fairy Lantern",
@@ -630,6 +638,8 @@
 
   "block.zam.mariners_fortune": "Mariner's Fortune",
   "block.zam.crate": "Crate",
+  "block.zam.fish_crate": "Fish Crate",
+
   "block.zam.sand_path": "Sand Path",
 
   "block.zam.sea_jelly_block": "Sea Jelly Block",
@@ -657,7 +667,7 @@
   "block.zam.elder_pine_hanging_sign": "Elder Pine Hanging Sign",
   "block.zam.elder_pine_wall_hanging_sign": "Elder Pine Wall Hanging Sign",
   "block.zam.elder_pine_shelf": "Elder Pine Shelf",
-  "block.zam.pinecone_block": "Block of Pinecones",
+  "block.zam.pinecone_block": "Pinecone Block",
   "block.zam.carved_pinecone_block": "Carved Pinecone Block",
   "block.zam.will_o_lantern": "Will o'Lantern",
   "block.zam.pinecone_shingles": "Pinecone Shingles",
@@ -729,6 +739,9 @@
   "menu.zam.stardew_valley_case": "Melodies of the Valley Case",
   "menu.zam.undertale_case": "Determination Case",
 
+  "entity.zam.elder_pine_boat": "Elder Pine Boat",
+  "entity.zam.elder_pine_chest_boat": "Elder Pine Boat with Chest",
+
   "gui.zam.case.completion_reward": "Completion Reward",
   "gui.zam.case.completion_progress": "Collected: %s/%s",
   "gui.zam.case.collect_banner": "Collect Banner",
@@ -753,12 +766,6 @@
   "tooltip.zam.air_time": "Oxygen Replenished",
 
   "tooltip.zam.crate.capacity": "%s/%s",
-  "tooltip.zam.crate.insert": "Use to store an item",
-  "tooltip.zam.crate.insert_stack": "Sneak and use to store a stack",
-  "tooltip.zam.crate.extract": "Sneak and break to unpack",
-  "tooltip.zam.hold_shift": "Hold Shift for more info",
-  "subtitles.zam.block.crate.insert": "Crate filled",
-  "subtitles.zam.block.crate.full": "Crate insertion fails",
 
   "tooltip.zam.cosmetic.applied": "Cosmetic Applied:",
   "tooltip.zam.cosmetic.click_to_apply": "Click onto equipment to apply",

@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.common.block.banner.CompletionBannerBlockEntity;
 import net.ron.zam.common.block.copper.CopperCampfireBlockEntity;
@@ -48,6 +49,11 @@ public final class ZAMBlockEntities {
     }
 
     public static void registerBlockEntities() {
+        BlockEntityTypes.SIGN.addValidBlock(ZAMBlocks.ELDER_PINE_SIGN);
+        BlockEntityTypes.SIGN.addValidBlock(ZAMBlocks.ELDER_PINE_WALL_SIGN);
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ZAMBlocks.ELDER_PINE_HANGING_SIGN);
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN);
+        BlockEntityTypes.SHELF.addValidBlock(ZAMBlocks.ELDER_PINE_SHELF);
         ZAMMod.LOGGER.info("Registering Block Entities for {}", ZAMMod.MOD_ID);
     }
 }

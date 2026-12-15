@@ -4,7 +4,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.SulfurCubeArchetypes;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.ron.zam.registry.ZAMBlocks;
 import net.ron.zam.registry.ZAMTags;
@@ -18,133 +19,123 @@ public class ZAMBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        var copperFireBlocks = tag(ZAMTags.COPPER_FIRE_BLOCKS);
+        addBlocks(ZAMTags.ELDER_PINE_LOG_BLOCKS,
+                ZAMBlocks.ELDER_PINE_LOG,
+                ZAMBlocks.ELDER_PINE_WOOD,
+                ZAMBlocks.STRIPPED_ELDER_PINE_LOG,
+                ZAMBlocks.STRIPPED_ELDER_PINE_WOOD);
+
+        tag(BlockTags.LOGS).addTag(ZAMTags.ELDER_PINE_LOG_BLOCKS);
+        tag(BlockTags.PREVENTS_NEARBY_LEAF_DECAY).addTag(ZAMTags.ELDER_PINE_LOG_BLOCKS);
+
+        addBlocks(BlockTags.OVERWORLD_NATURAL_LOGS, ZAMBlocks.ELDER_PINE_LOG);
+        addBlocks(BlockTags.PLANKS, ZAMBlocks.ELDER_PINE_PLANKS);
+        addBlocks(BlockTags.WOODEN_STAIRS, ZAMBlocks.ELDER_PINE_STAIRS);
+        addBlocks(BlockTags.WOODEN_SLABS, ZAMBlocks.ELDER_PINE_SLAB);
+        addBlocks(BlockTags.WOODEN_FENCES, ZAMBlocks.ELDER_PINE_FENCE);
+        addBlocks(BlockTags.FENCE_GATES, ZAMBlocks.ELDER_PINE_FENCE_GATE);
+        addBlocks(BlockTags.WOODEN_BUTTONS, ZAMBlocks.ELDER_PINE_BUTTON);
+        addBlocks(BlockTags.WOODEN_PRESSURE_PLATES, ZAMBlocks.ELDER_PINE_PRESSURE_PLATE);
+        addBlocks(BlockTags.WOODEN_DOORS, ZAMBlocks.ELDER_PINE_DOOR);
+        addBlocks(BlockTags.WOODEN_TRAPDOORS, ZAMBlocks.ELDER_PINE_TRAPDOOR);
+        addBlocks(BlockTags.WOODEN_SHELVES, ZAMBlocks.ELDER_PINE_SHELF);
+        addBlocks(BlockTags.STANDING_SIGNS, ZAMBlocks.ELDER_PINE_SIGN);
+        addBlocks(BlockTags.WALL_SIGNS, ZAMBlocks.ELDER_PINE_WALL_SIGN);
+        addBlocks(BlockTags.CEILING_HANGING_SIGNS, ZAMBlocks.ELDER_PINE_HANGING_SIGN);
+        addBlocks(BlockTags.WALL_HANGING_SIGNS, ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN);
+        addBlocks(BlockTags.FLOWER_POTS, ZAMBlocks.POTTED_ELDER_PINE_SAPLING);
+        addBlocks(BlockTags.LEAVES, ZAMBlocks.ELDER_PINE_LEAVES);
+        addBlocks(BlockTags.SAPLINGS, ZAMBlocks.ELDER_PINE_SAPLING);
+        addBlocks(BlockTags.REPLACEABLE_BY_TREES, ZAMBlocks.ELDER_PINE_LEAVES, ZAMBlocks.ELDER_PINE_SAPLING);
+        addBlocks(BlockTags.SHEARS_EXTREME_BREAKING_SPEED, ZAMBlocks.ELDER_PINE_LEAVES);
+        addBlocks(BlockTags.COMPLETES_FIND_TREE_TUTORIAL, ZAMBlocks.ELDER_PINE_LOG);
+
+        addBlocks(ZAMTags.PINECONE_PRODUCING_SOIL, Blocks.PODZOL);
+        addBlocks(ZAMTags.PINECONE_NOTE_BLOCKS, ZAMBlocks.PINECONE_BLOCK, ZAMBlocks.CARVED_PINECONE_BLOCK, ZAMBlocks.WILL_O_LANTERN);
+
+        addBlocks(ZAMTags.PINECONE_SHINGLE_BLOCKS, ZAMBlocks.PINECONE_SHINGLES);
+        addBlocks(ZAMTags.PINECONE_SHINGLE_STAIR_BLOCKS, ZAMBlocks.PINECONE_SHINGLE_STAIRS);
+        addBlocks(ZAMTags.PINECONE_SHINGLE_SLAB_BLOCKS, ZAMBlocks.PINECONE_SHINGLE_SLAB);
+
+        ZAMBlocks.DYED_PINECONE_SHINGLES.forEach(block -> addBlocks(ZAMTags.PINECONE_SHINGLE_BLOCKS, block));
+        ZAMBlocks.DYED_PINECONE_SHINGLE_STAIRS.forEach(block -> addBlocks(ZAMTags.PINECONE_SHINGLE_STAIR_BLOCKS, block));
+        ZAMBlocks.DYED_PINECONE_SHINGLE_SLABS.forEach(block -> addBlocks(ZAMTags.PINECONE_SHINGLE_SLAB_BLOCKS, block));
+        ZAMBlocks.FAIRY_LANTERNS.forEach(block -> addBlocks(ZAMTags.FAIRY_LANTERN_BLOCKS, block));
+
+        tag(BlockTags.STAIRS).addTag(ZAMTags.PINECONE_SHINGLE_STAIR_BLOCKS);
+        tag(BlockTags.SLABS).addTag(ZAMTags.PINECONE_SHINGLE_SLAB_BLOCKS);
+
+        addBlocks(BlockTags.CAMPFIRES, ZAMBlocks.COPPER_CAMPFIRE);
+        addBlocks(BlockTags.FIRE, ZAMBlocks.COPPER_FIRE);
+
+        addBlocks(BlockTags.INFINIBURN_OVERWORLD, Blocks.RAW_COPPER_BLOCK);
+        addBlocks(BlockTags.INFINIBURN_NETHER, Blocks.RAW_COPPER_BLOCK);
+        addBlocks(BlockTags.INFINIBURN_END, Blocks.RAW_COPPER_BLOCK);
+
+        Blocks.COPPER_BLOCK.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
+        Blocks.CHISELED_COPPER.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
+        Blocks.COPPER_GRATE.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
+        Blocks.CUT_COPPER.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
+
+        addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, Blocks.RAW_COPPER_BLOCK, Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE);
+        addBlocks(BlockTags.SAND, ZAMBlocks.SAND_PATH);
 
         tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(ZAMBlocks.OAK_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.SPRUCE_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.BIRCH_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.JUNGLE_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ACACIA_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.DARK_OAK_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.MANGROVE_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.CHERRY_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.PALE_OAK_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.BAMBOO_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.CRIMSON_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.WARPED_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.POPLAR_RECORD_RACK.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_RECORD_RACK.properties().blockIdOrThrow())
+                .addTag(ZAMTags.ELDER_PINE_LOG_BLOCKS)
+                .addTag(ZAMTags.PINECONE_SHINGLE_BLOCKS)
+                .addTag(ZAMTags.PINECONE_SHINGLE_STAIR_BLOCKS)
+                .addTag(ZAMTags.PINECONE_SHINGLE_SLAB_BLOCKS)
+                .addTag(ZAMTags.FAIRY_LANTERN_BLOCKS);
 
-                .add(ZAMBlocks.FISH_CRATE.properties().blockIdOrThrow())
-                .add(ZAMBlocks.COPPER_CAMPFIRE.properties().blockIdOrThrow())
-                .add(ZAMBlocks.CRATE.properties().blockIdOrThrow())
+        addBlocks(BlockTags.MINEABLE_WITH_AXE,
+                ZAMBlocks.ELDER_PINE_PLANKS,
+                ZAMBlocks.ELDER_PINE_STAIRS,
+                ZAMBlocks.ELDER_PINE_SLAB,
+                ZAMBlocks.ELDER_PINE_FENCE,
+                ZAMBlocks.ELDER_PINE_FENCE_GATE,
+                ZAMBlocks.ELDER_PINE_BUTTON,
+                ZAMBlocks.ELDER_PINE_PRESSURE_PLATE,
+                ZAMBlocks.ELDER_PINE_DOOR,
+                ZAMBlocks.ELDER_PINE_TRAPDOOR,
+                ZAMBlocks.ELDER_PINE_SIGN,
+                ZAMBlocks.ELDER_PINE_WALL_SIGN,
+                ZAMBlocks.ELDER_PINE_HANGING_SIGN,
+                ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN,
+                ZAMBlocks.ELDER_PINE_SHELF,
+                ZAMBlocks.PINECONE_BLOCK,
+                ZAMBlocks.CARVED_PINECONE_BLOCK,
+                ZAMBlocks.WILL_O_LANTERN,
+                ZAMBlocks.FISH_CRATE,
+                ZAMBlocks.CRATE,
+                ZAMBlocks.COPPER_CAMPFIRE,
+                ZAMBlocks.CARVED_WING,
+                ZAMBlocks.DREAM_CATCHER,
+                ZAMBlocks.OAK_RECORD_RACK,
+                ZAMBlocks.SPRUCE_RECORD_RACK,
+                ZAMBlocks.BIRCH_RECORD_RACK,
+                ZAMBlocks.JUNGLE_RECORD_RACK,
+                ZAMBlocks.ACACIA_RECORD_RACK,
+                ZAMBlocks.DARK_OAK_RECORD_RACK,
+                ZAMBlocks.MANGROVE_RECORD_RACK,
+                ZAMBlocks.CHERRY_RECORD_RACK,
+                ZAMBlocks.PALE_OAK_RECORD_RACK,
+                ZAMBlocks.BAMBOO_RECORD_RACK,
+                ZAMBlocks.CRIMSON_RECORD_RACK,
+                ZAMBlocks.WARPED_RECORD_RACK,
+                ZAMBlocks.POPLAR_RECORD_RACK,
+                ZAMBlocks.ELDER_PINE_RECORD_RACK);
 
-                .add(ZAMBlocks.FAIRY_LANTERNS.white().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.lightGray().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.gray().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.black().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.brown().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.red().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.orange().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.yellow().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.lime().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.green().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.cyan().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.lightBlue().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.blue().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.purple().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.magenta().properties().blockIdOrThrow())
-                .add(ZAMBlocks.FAIRY_LANTERNS.pink().properties().blockIdOrThrow())
+        ZAMBlocks.completionBanners().forEach(block -> addBlocks(BlockTags.MINEABLE_WITH_AXE, block));
 
-                .add(ZAMBlocks.ELDER_PINE_LOG.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_WOOD.properties().blockIdOrThrow())
-                .add(ZAMBlocks.STRIPPED_ELDER_PINE_LOG.properties().blockIdOrThrow())
-                .add(ZAMBlocks.STRIPPED_ELDER_PINE_WOOD.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_PLANKS.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_STAIRS.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_SLAB.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_FENCE.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_FENCE_GATE.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_BUTTON.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_PRESSURE_PLATE.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_DOOR.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_TRAPDOOR.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_SIGN.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_WALL_SIGN.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_HANGING_SIGN.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_SHELF.properties().blockIdOrThrow())
+        addBlocks(BlockTags.MINEABLE_WITH_PICKAXE, ZAMBlocks.MARINERS_FORTUNE);
+        addBlocks(BlockTags.MINEABLE_WITH_SHOVEL, ZAMBlocks.SAND_PATH);
+        addBlocks(BlockTags.MINEABLE_WITH_HOE, ZAMBlocks.ELDER_PINE_LEAVES, ZAMBlocks.SEA_JELLY_BLOCK);
+    }
 
-                .add(ZAMBlocks.CASTLE_CRASHERS_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.COD_ZOMBIES_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.COUNTER_STRIKE_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.DRAGON_BALL_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ENTERTAINMENT_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.GAMING_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.HALO_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.HOLIDAY_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.HXH_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.MINECRAFT_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.SPONGEBOB_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.STARDEW_VALLEY_COMPLETION_BANNER.properties().blockIdOrThrow())
-                .add(ZAMBlocks.UNDERTALE_COMPLETION_BANNER.properties().blockIdOrThrow());
-
-        tag(BlockTags.PREVENTS_NEARBY_LEAF_DECAY)
-                .add(ZAMBlocks.ELDER_PINE_LOG.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_WOOD.properties().blockIdOrThrow())
-                .add(ZAMBlocks.STRIPPED_ELDER_PINE_LOG.properties().blockIdOrThrow())
-                .add(ZAMBlocks.STRIPPED_ELDER_PINE_WOOD.properties().blockIdOrThrow());
-
-        tag(BlockTags.LEAVES)
-                .add(ZAMBlocks.ELDER_PINE_LEAVES.properties().blockIdOrThrow());
-
-        tag(BlockTags.SAPLINGS)
-                .add(ZAMBlocks.ELDER_PINE_SAPLING.properties().blockIdOrThrow());
-
-        tag(BlockTags.REPLACEABLE_BY_TREES)
-                .add(ZAMBlocks.ELDER_PINE_LEAVES.properties().blockIdOrThrow())
-                .add(ZAMBlocks.ELDER_PINE_SAPLING.properties().blockIdOrThrow());
-
-        tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ZAMBlocks.MARINERS_FORTUNE.properties().blockIdOrThrow());
-
-        tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ZAMBlocks.SAND_PATH.properties().blockIdOrThrow());
-
-        tag(BlockTags.SAND)
-                .add(ZAMBlocks.SAND_PATH.properties().blockIdOrThrow());
-
-        tag(ZAMTags.PINECONE_PRODUCING_SOIL)
-                .add(Blocks.PODZOL.properties().blockIdOrThrow());
-
-        tag(BlockTags.MINEABLE_WITH_HOE)
-                .add(ZAMBlocks.ELDER_PINE_LEAVES.properties().blockIdOrThrow())
-                .add(ZAMBlocks.SEA_JELLY_BLOCK.properties().blockIdOrThrow());
-
-        tag(BlockTags.CAMPFIRES)
-                .add(ZAMBlocks.COPPER_CAMPFIRE.properties().blockIdOrThrow());
-
-        tag(BlockTags.FIRE)
-                .add(ZAMBlocks.COPPER_FIRE.properties().blockIdOrThrow());
-
-        tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(ZAMBlocks.COPPER_CAMPFIRE.properties().blockIdOrThrow());
-
-        tag(BlockTags.INFINIBURN_OVERWORLD)
-                .add(Blocks.RAW_COPPER_BLOCK.properties().blockIdOrThrow());
-
-        tag(BlockTags.INFINIBURN_NETHER)
-                .add(Blocks.RAW_COPPER_BLOCK.properties().blockIdOrThrow());
-
-        tag(BlockTags.INFINIBURN_END)
-                .add(Blocks.RAW_COPPER_BLOCK.properties().blockIdOrThrow());
-
-        Blocks.COPPER_BLOCK.forEach(block -> copperFireBlocks.add(block.properties().blockIdOrThrow()));
-        Blocks.CHISELED_COPPER.forEach(block -> copperFireBlocks.add(block.properties().blockIdOrThrow()));
-        Blocks.COPPER_GRATE.forEach(block -> copperFireBlocks.add(block.properties().blockIdOrThrow()));
-        Blocks.CUT_COPPER.forEach(block -> copperFireBlocks.add(block.properties().blockIdOrThrow()));
-
-        copperFireBlocks.add(Blocks.RAW_COPPER_BLOCK.properties().blockIdOrThrow()).add(Blocks.COPPER_ORE.properties().blockIdOrThrow()).add(Blocks.DEEPSLATE_COPPER_ORE.properties().blockIdOrThrow());
+    private void addBlocks(TagKey<Block> key, Block... blocks) {
+        var builder = tag(key);
+        for (Block block : blocks) {
+            builder.add(block.properties().blockIdOrThrow());
+        }
     }
 }

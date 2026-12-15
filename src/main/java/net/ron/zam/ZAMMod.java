@@ -1,7 +1,6 @@
 package net.ron.zam;
 
 import net.fabricmc.api.ModInitializer;
-
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -10,7 +9,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
-import net.ron.zam.common.block.crate.CrateInteraction;
 import net.ron.zam.common.packet.CaseRollResultPacket;
 import net.ron.zam.common.packet.ClaimRewardPacket;
 import net.ron.zam.common.packet.ConsumeLootBoxItemsPacket;
@@ -41,7 +39,6 @@ public class ZAMMod implements ModInitializer {
 		ZAMFoliagePlacerTypes.registerFoliagePlacerTypes();
 		ZAMParticleTypes.registerParticleTypes();
 		ZAMLoot.registerLoot();
-		CrateInteraction.register();
 
 		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, ZAMMod.id("random_item_from_tag"), RandomItemFromTag.CODEC);
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> ZAMCaseCommands.register(dispatcher));

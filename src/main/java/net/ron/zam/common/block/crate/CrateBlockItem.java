@@ -1,7 +1,6 @@
 package net.ron.zam.common.block.crate;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -27,16 +26,7 @@ public class CrateBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, display, tooltip, flag);
-
         BundleContents contents = stack.getOrDefault(ZAMComponents.CRATE_CONTENTS, BundleContents.EMPTY);
         tooltip.accept(Component.translatable("tooltip.zam.crate.capacity", CrateBlockEntity.getUsedCapacity(contents), 64).withStyle(ChatFormatting.GRAY));
-
-        if (Minecraft.getInstance().hasShiftDown()) {
-            tooltip.accept(Component.translatable("tooltip.zam.crate.insert").withStyle(ChatFormatting.GRAY));
-            tooltip.accept(Component.translatable("tooltip.zam.crate.insert_stack").withStyle(ChatFormatting.GRAY));
-            tooltip.accept(Component.translatable("tooltip.zam.crate.extract").withStyle(ChatFormatting.GRAY));
-        } else {
-            tooltip.accept(Component.translatable("tooltip.zam.hold_shift").withStyle(ChatFormatting.DARK_GRAY));
-        }
     }
 }

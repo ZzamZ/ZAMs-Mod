@@ -1,6 +1,5 @@
 package net.ron.zam.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -16,13 +15,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class FeatherWingBlock extends HorizontalDirectionalBlock {
+public class CarvedWingBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape SHAPE_NORTH = Block.box(4f, 3f, 3f, 12f, 13f, 16d);
     private static final VoxelShape SHAPE_SOUTH = Block.box(4f, 3f, 0f, 12f, 13f, 13d);
     private static final VoxelShape SHAPE_EAST = Block.box(0f, 3f, 4f, 13f, 13f, 12d);
     private static final VoxelShape SHAPE_WEST = Block.box(3f, 3f, 4f, 16f, 13f, 12d);
 
-    public FeatherWingBlock(Properties properties) {
+    public CarvedWingBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

@@ -4,8 +4,8 @@
     "S": "#zam:stardew_valley_music_discs"
   },
   "pattern": [
-    "SS ",
-    "SS "
+    "SS",
+    "SS"
   ],
   "result": {
     "id": "zam:stardew_valley_case"

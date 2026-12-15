@@ -8,10 +8,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallbac
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.particle.FallingLeavesParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.CampfireRenderer;
+import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
@@ -25,10 +28,7 @@ import net.ron.zam.common.gui.cases.CaseMenu;
 import net.ron.zam.common.gui.cases.CaseScreen;
 import net.ron.zam.common.gui.record_rack.RecordRackScreen;
 import net.ron.zam.common.packet.CaseRollResultPacket;
-import net.ron.zam.registry.ZAMBlockEntities;
-import net.ron.zam.registry.ZAMMenuTypes;
-import net.ron.zam.registry.ZAMParticleTypes;
-import net.ron.zam.registry.ZAMSounds;
+import net.ron.zam.registry.*;
 import net.ron.zam.common.gui.cases.CaseSpinScreen;
 import net.ron.zam.util.musicbox.SoundTracker;
 import net.ron.zam.util.tooltip.*;
@@ -45,8 +45,13 @@ public class ZAMModClient implements ClientModInitializer {
         BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ZAMBlockEntities.COPPER_CAMPFIRE, CampfireRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(ZAMModelLayers.COMPLETION_BANNER, CompletionBannerModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ZAMModelLayers.ELDER_PINE_BOAT, BoatModel::createBoatModel);
+        ModelLayerRegistry.registerModelLayer(ZAMModelLayers.ELDER_PINE_CHEST_BOAT, BoatModel::createChestBoatModel);
 
-        ParticleProviderRegistry.getInstance().register(ZAMParticleTypes.ELDER_PINE_LEAVES, FallingLeavesParticle.PaleOakProvider::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ZAMEntityTypes.ELDER_PINE_BOAT, context -> new BoatRenderer(context, ZAMModelLayers.ELDER_PINE_BOAT));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ZAMEntityTypes.ELDER_PINE_CHEST_BOAT, context -> new BoatRenderer(context, ZAMModelLayers.ELDER_PINE_CHEST_BOAT));
+
+        ParticleProviderRegistry.getInstance().register(ZAMParticleTypes.ELDER_PINE_LEAVES, FallingLeavesParticle.PoplarProvider::new);
 
         ClientTooltipComponentCallback.EVENT.register(data -> {
             if (data instanceof CosmeticPatternTooltip pattern) {

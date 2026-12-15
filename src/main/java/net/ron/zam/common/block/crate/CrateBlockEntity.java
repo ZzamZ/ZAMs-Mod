@@ -25,10 +25,6 @@ public class CrateBlockEntity extends BlockEntity {
         return contents.isEmpty();
     }
 
-    public boolean isFull() {
-        return contents.weight().result().map(weight -> weight.doubleValue() >= 1.0).orElse(false);
-    }
-
     public BundleContents getContents() {
         return contents;
     }
@@ -64,18 +60,9 @@ public class CrateBlockEntity extends BlockEntity {
         BundleContents.Mutable mutable = contents.asMutable();
         int inserted = mutable.tryInsert(stack);
 
-        if (inserted > 0) setContents(mutable.toImmutable());
-
-        return inserted;
-    }
-
-    public int insert(ItemStack stack, boolean entireStack) {
-        if (stack.isEmpty()) return 0;
-        if (entireStack) return insert(stack);
-
-        ItemStack single = stack.copyWithCount(1);
-        int inserted = insert(single);
-        stack.shrink(inserted);
+        if (inserted > 0) {
+            setContents(mutable.toImmutable());
+        }
 
         return inserted;
     }

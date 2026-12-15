@@ -7,11 +7,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.ron.zam.ZAMMod;
+import net.minecraft.world.level.ItemLike;
+import net.ron.zam.registry.ZAMBlocks;
 import net.ron.zam.registry.ZAMItems;
 import net.ron.zam.registry.ZAMTags;
 
@@ -21,8 +21,6 @@ public class ZAMItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     public ZAMItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
         super(output, registryLookupFuture);
     }
-
-    private static final ResourceKey<Item> SEA_JELLY_ITEM_KEY = ResourceKey.create(Registries.ITEM, ZAMMod.id("sea_jelly_block"));
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
@@ -38,273 +36,294 @@ public class ZAMItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ZAMTags.COSMETIC_SHEARS).add(ItemIds.SHEARS);
         tag(ZAMTags.COSMETIC_HELMETS).addOptionalTag(ItemTags.HEAD_ARMOR);
 
-        tag(ZAMTags.COSMETIC_KNIVES).addOptionalTag(
-                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/knife"))).addOptionalTag(
-                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("farmersdelight", "tools/knives")));
+        tag(ZAMTags.COSMETIC_KNIVES)
+                .addOptionalTag(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/knife")))
+                .addOptionalTag(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("farmersdelight", "tools/knives")));
 
-        tag(ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_FOUR_BRAVE_CHAMPS))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_FLUTEY))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_SPANISH_WALTZ))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_RACE_AROUND_THE_WORLD))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_JUMPER))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_SPACE_PIRATES))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_THE_SHOW))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_SIMPLE_SIGHT))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_FINAL_CONFRONTATION))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_ARCHETYPE))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_DARK_SKIES))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_RAGE_CHAMPIONS))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_BATTLEBLOCK))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_PLEASE_DONT))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_THE_ABDUCTION))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_WINTER_BLISS))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_BARRACKS_SONG))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_FLOODED_CASTLE))
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_CHAOZ_JAPAN));
+        addItems(ZAMTags.ELDER_PINE_LOGS,
+                ZAMBlocks.ELDER_PINE_LOG,
+                ZAMBlocks.ELDER_PINE_WOOD,
+                ZAMBlocks.STRIPPED_ELDER_PINE_LOG,
+                ZAMBlocks.STRIPPED_ELDER_PINE_WOOD);
 
-        tag(ZAMTags.COD_ZOMBIES_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_JUGGERNOG))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SPEED_COLA))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_DOUBLE_TAP))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_QUICK_REVIVE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_PHD))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_STAMINUP))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_DEADSHOT))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_MULE_KICK))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_TOMBSTONE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_WHOS_WHO))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_VULTURE_AID))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_WIDOWS_WINE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_ELEMENTAL_POP))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_DEATH_PERCEPTION))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_MELEE_MACCHIATO))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_WISP_TEA))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SOE_JUGGERNOG))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SOE_SPEED_COLA))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SOE_DOUBLE_TAP))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SOE_QUICK_REVIVE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SOE_MULE_KICK))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_PACK_A_PUNCH))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_FIRE_SALE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_DAMNED))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_RUSTY_CAGE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SNAKESKIN_BOOTS))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_115))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_SHEPHERD_OF_FIRE));
+        tag(ItemTags.LOGS).addTag(ZAMTags.ELDER_PINE_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(ZAMTags.ELDER_PINE_LOGS);
 
-        tag(ZAMTags.COUNTER_STRIKE_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_DASHSTAR))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_CARAMEL_DANCING))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_EZ4ENCE))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_FLASHBANG_DANCE))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_ULTIMATE))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_CRAB_RAVE))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_GOLD_STEPS))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_DIE_FOR_YOU))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_GO_THEME))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_2_THEME));
+        addItems(ItemTags.PLANKS, ZAMBlocks.ELDER_PINE_PLANKS);
+        addItems(ItemTags.WOODEN_STAIRS, ZAMBlocks.ELDER_PINE_STAIRS);
+        addItems(ItemTags.WOODEN_SLABS, ZAMBlocks.ELDER_PINE_SLAB);
+        addItems(ItemTags.WOODEN_FENCES, ZAMBlocks.ELDER_PINE_FENCE);
+        addItems(ItemTags.FENCE_GATES, ZAMBlocks.ELDER_PINE_FENCE_GATE);
+        addItems(ItemTags.WOODEN_BUTTONS, ZAMBlocks.ELDER_PINE_BUTTON);
+        addItems(ItemTags.WOODEN_PRESSURE_PLATES, ZAMBlocks.ELDER_PINE_PRESSURE_PLATE);
+        addItems(ItemTags.WOODEN_DOORS, ZAMBlocks.ELDER_PINE_DOOR);
+        addItems(ItemTags.WOODEN_TRAPDOORS, ZAMBlocks.ELDER_PINE_TRAPDOOR);
+        addItems(ItemTags.WOODEN_SHELVES, ZAMBlocks.ELDER_PINE_SHELF);
+        addItems(ItemTags.SIGNS, ZAMItems.ELDER_PINE_SIGN);
+        addItems(ItemTags.HANGING_SIGNS, ZAMItems.ELDER_PINE_HANGING_SIGN);
+        addItems(ItemTags.LEAVES, ZAMBlocks.ELDER_PINE_LEAVES);
+        addItems(ItemTags.SAPLINGS, ZAMBlocks.ELDER_PINE_SAPLING);
+        addItems(ItemTags.COMPLETES_FIND_TREE_TUTORIAL, ZAMBlocks.ELDER_PINE_LOG);
 
-        tag(ZAMTags.DRAGON_BALL_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_GT_RECAP))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_THE_DRINK))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_ULTIMATE_BATTLE))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_ULTRA_INSTINCT))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_GATEBREAKER))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_DAN_DAN))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_CHA_LA))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_BROLY_VS_GOGETA));
+        addItems(ZAMTags.PINECONE_SHINGLES, ZAMBlocks.PINECONE_SHINGLES);
+        addItems(ZAMTags.PINECONE_SHINGLE_STAIRS, ZAMBlocks.PINECONE_SHINGLE_STAIRS);
+        addItems(ZAMTags.PINECONE_SHINGLE_SLABS, ZAMBlocks.PINECONE_SHINGLE_SLAB);
 
-        tag(ZAMTags.ENTERTAINMENT_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_GRAVITY_FALLS))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_CARS))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_INCREDIBLES))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_AVENGERS))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_LOTR))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_POTC))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_STRANGER_THINGS))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_INDIANA_JONES))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_AOT))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_ONE_PIECE))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_COWBOY_BEBOP))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_MINION_MARCH))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_STAR_WARS_DUEL_OF_THE_FATES))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_STAR_WARS_CANTINA_BAND))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_STAR_WARS_FORCE_MEDLEY))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_JURASSIC_PARK))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_HARRY_POTTER))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_HTTYD))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_INTERSTELLAR))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_JJK))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_DEMON_SLAYER))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_ARCANE));
+        ZAMBlocks.DYED_PINECONE_SHINGLES.forEach(block -> addItems(ZAMTags.PINECONE_SHINGLES, block));
+        ZAMBlocks.DYED_PINECONE_SHINGLE_STAIRS.forEach(block -> addItems(ZAMTags.PINECONE_SHINGLE_STAIRS, block));
+        ZAMBlocks.DYED_PINECONE_SHINGLE_SLABS.forEach(block -> addItems(ZAMTags.PINECONE_SHINGLE_SLABS, block));
+        ZAMBlocks.FAIRY_LANTERNS.forEach(block -> addItems(ZAMTags.FAIRY_LANTERNS, block));
 
-        tag(ZAMTags.GAMING_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.GAMING_WELCOME_TO_SNAXBURG))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_TETRIS))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_SKYRIM))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_RUNESCAPE))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_REPO))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_RDR2_TRAIN_HEIST))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_RDR2_HOUSE_SONG))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_RDR2_A_QUIET_TIME))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_DEADLOCK))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_PVZ))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_PIZZA_TIME))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_FORTNITE))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_DOOM))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_CASTLEVANIA))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_CELESTE))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_BLOONS))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_BALATRO))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_JERMA))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_CLASH))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_FNAF))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_JETPACK_JOYRIDE))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_DESTINY))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_THIS_IS_FNAF));
+        addItems(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT,
+                ZAMBlocks.SEA_JELLY_BLOCK,
+                ZAMBlocks.PINECONE_BLOCK,
+                ZAMBlocks.CARVED_PINECONE_BLOCK,
+                ZAMBlocks.WILL_O_LANTERN);
 
-        tag(ZAMTags.HALO_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.HALO_OVERTURE))
-                .add(ZAMItems.getRK(ZAMItems.HALO_MAIN_THEME))
-                .add(ZAMItems.getRK(ZAMItems.HALO_ONE_FINAL_EFFORT))
-                .add(ZAMItems.getRK(ZAMItems.HALO_WARTHOG_RUN))
-                .add(ZAMItems.getRK(ZAMItems.HALO_TO_GALAXY))
-                .add(ZAMItems.getRK(ZAMItems.HALO_FLOOD_THEME))
-                .add(ZAMItems.getRK(ZAMItems.HALO_COVENANT_DANCE))
-                .add(ZAMItems.getRK(ZAMItems.HALO_PERIL));
+        tag(ItemTags.SULFUR_CUBE_ARCHETYPE_BOUNCY).addTag(ZAMTags.PINECONE_SHINGLES);
 
-        tag(ZAMTags.HXH_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.HXH_HUNTING_FOR_YOUR_DREAM))
-                .add(ZAMItems.getRK(ZAMItems.HXH_ALL_I_NEED_IS_MONEY))
-                .add(ZAMItems.getRK(ZAMItems.HXH_HYORI_ITTAI))
-                .add(ZAMItems.getRK(ZAMItems.HXH_HISOKA_THEME))
-                .add(ZAMItems.getRK(ZAMItems.HXH_FROM_WHALE_ISLAND))
-                .add(ZAMItems.getRK(ZAMItems.HXH_BOYS_BE_COURAGEOUS))
-                .add(ZAMItems.getRK(ZAMItems.HXH_WORLD_OF_ADVENTURES))
-                .add(ZAMItems.getRK(ZAMItems.HXH_DEPARTURE));
+        addItems(ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS,
+                ZAMItems.CASTLE_CRASHERS_FOUR_BRAVE_CHAMPS,
+                ZAMItems.CASTLE_CRASHERS_FLUTEY,
+                ZAMItems.CASTLE_CRASHERS_SPANISH_WALTZ,
+                ZAMItems.CASTLE_CRASHERS_RACE_AROUND_THE_WORLD,
+                ZAMItems.CASTLE_CRASHERS_JUMPER,
+                ZAMItems.CASTLE_CRASHERS_SPACE_PIRATES,
+                ZAMItems.CASTLE_CRASHERS_THE_SHOW,
+                ZAMItems.CASTLE_CRASHERS_SIMPLE_SIGHT,
+                ZAMItems.CASTLE_CRASHERS_FINAL_CONFRONTATION,
+                ZAMItems.CASTLE_CRASHERS_ARCHETYPE,
+                ZAMItems.CASTLE_CRASHERS_DARK_SKIES,
+                ZAMItems.CASTLE_CRASHERS_RAGE_CHAMPIONS,
+                ZAMItems.CASTLE_CRASHERS_BATTLEBLOCK,
+                ZAMItems.CASTLE_CRASHERS_PLEASE_DONT,
+                ZAMItems.CASTLE_CRASHERS_THE_ABDUCTION,
+                ZAMItems.CASTLE_CRASHERS_WINTER_BLISS,
+                ZAMItems.CASTLE_CRASHERS_BARRACKS_SONG,
+                ZAMItems.CASTLE_CRASHERS_FLOODED_CASTLE,
+                ZAMItems.CASTLE_CRASHERS_CHAOZ_JAPAN);
 
-        tag(ZAMTags.HOLIDAY_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_WONDERFUL_TIME_OF_THE_YEAR))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_THE_CHRISTMAS_SONG))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_FELIZ_NAVIDAD))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_MARIAH_CAREY))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_ROCKIN_AROUND_THE_CHRISTMAS_TREE))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_JINGLE_BELL_ROCK))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_WHITE_CHRISTMAS))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_HEAVY_METAL_CHRISTMAS))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_LAST_CHRISTMAS));
+        addItems(ZAMTags.COD_ZOMBIES_MUSIC_DISCS,
+                ZAMItems.COD_ZOMBIES_JUGGERNOG,
+                ZAMItems.COD_ZOMBIES_SPEED_COLA,
+                ZAMItems.COD_ZOMBIES_DOUBLE_TAP,
+                ZAMItems.COD_ZOMBIES_QUICK_REVIVE,
+                ZAMItems.COD_ZOMBIES_PHD,
+                ZAMItems.COD_ZOMBIES_STAMINUP,
+                ZAMItems.COD_ZOMBIES_DEADSHOT,
+                ZAMItems.COD_ZOMBIES_MULE_KICK,
+                ZAMItems.COD_ZOMBIES_TOMBSTONE,
+                ZAMItems.COD_ZOMBIES_WHOS_WHO,
+                ZAMItems.COD_ZOMBIES_VULTURE_AID,
+                ZAMItems.COD_ZOMBIES_WIDOWS_WINE,
+                ZAMItems.COD_ZOMBIES_ELEMENTAL_POP,
+                ZAMItems.COD_ZOMBIES_DEATH_PERCEPTION,
+                ZAMItems.COD_ZOMBIES_MELEE_MACCHIATO,
+                ZAMItems.COD_ZOMBIES_WISP_TEA,
+                ZAMItems.COD_ZOMBIES_SOE_JUGGERNOG,
+                ZAMItems.COD_ZOMBIES_SOE_SPEED_COLA,
+                ZAMItems.COD_ZOMBIES_SOE_DOUBLE_TAP,
+                ZAMItems.COD_ZOMBIES_SOE_QUICK_REVIVE,
+                ZAMItems.COD_ZOMBIES_SOE_MULE_KICK,
+                ZAMItems.COD_ZOMBIES_PACK_A_PUNCH,
+                ZAMItems.COD_ZOMBIES_FIRE_SALE,
+                ZAMItems.COD_ZOMBIES_DAMNED,
+                ZAMItems.COD_ZOMBIES_RUSTY_CAGE,
+                ZAMItems.COD_ZOMBIES_SNAKESKIN_BOOTS,
+                ZAMItems.COD_ZOMBIES_115,
+                ZAMItems.COD_ZOMBIES_SHEPHERD_OF_FIRE);
 
-        tag(ZAMTags.MINECRAFT_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_MINECRAFT))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_SWEDEN))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_ARIA_MATH))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_HALLAND))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_DALARNA))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_SUBWOOFER_LULLABY))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_MICE_ON_VENUS))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_HAGGSTROM));
+        addItems(ZAMTags.COUNTER_STRIKE_MUSIC_DISCS,
+                ZAMItems.COUNTER_STRIKE_DASHSTAR,
+                ZAMItems.COUNTER_STRIKE_CARAMEL_DANCING,
+                ZAMItems.COUNTER_STRIKE_EZ4ENCE,
+                ZAMItems.COUNTER_STRIKE_FLASHBANG_DANCE,
+                ZAMItems.COUNTER_STRIKE_ULTIMATE,
+                ZAMItems.COUNTER_STRIKE_CRAB_RAVE,
+                ZAMItems.COUNTER_STRIKE_GOLD_STEPS,
+                ZAMItems.COUNTER_STRIKE_DIE_FOR_YOU,
+                ZAMItems.COUNTER_STRIKE_GO_THEME,
+                ZAMItems.COUNTER_STRIKE_2_THEME);
 
-        tag(ZAMTags.SPONGEBOB_MUSIC_DISCS)
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_KRUSTY_KRAB))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_THE_LINEMAN))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_PUKA_A))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_AWARD_WINNERS_A))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_ANDY_ANNORAK))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_SWEET_VICTORY))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_JELLYFISH_JAM))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_THE_RAKE))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_HAWAIIAN_TRAIN))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_GARYS_SONG))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_CHILL_OUT))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_MAUI_BEACH))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_ME_FOR_YOU))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_SURF_BUGGY))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_DRUNKEN_SAILOR))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_CHA_CHA_NOVA))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_KELPY_G))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_CHRISTMAS))
-               .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_THEME_SONG));
+        addItems(ZAMTags.DRAGON_BALL_MUSIC_DISCS,
+                ZAMItems.DRAGON_BALL_GT_RECAP,
+                ZAMItems.DRAGON_BALL_THE_DRINK,
+                ZAMItems.DRAGON_BALL_ULTIMATE_BATTLE,
+                ZAMItems.DRAGON_BALL_ULTRA_INSTINCT,
+                ZAMItems.DRAGON_BALL_GATEBREAKER,
+                ZAMItems.DRAGON_BALL_DAN_DAN,
+                ZAMItems.DRAGON_BALL_CHA_LA,
+                ZAMItems.DRAGON_BALL_BROLY_VS_GOGETA);
 
-        tag(ZAMTags.STARDEW_VALLEY_MUSIC_DISCS)
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_OVERTURE))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SPRING))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SPRING_2))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SPRING_3))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_PELICAN_TOWN))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_DISTANT_BANJO))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SUMMER))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SUMMER_2))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SUMMER_3))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_ADVENTURE_GUILD))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_STARDROP_SALOON))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_LUAU_FESTIVAL))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_MOONLIGHT_JELLYFISH))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_FALL))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_FALL_2))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_FALL_3))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_LIBRARY))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_FAIR))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SPIRITS_EVE))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_WINTER))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_WINTER_2))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_WINTER_3))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_WINTER_FESTIVAL))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_COUNTRY_SHOP))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_CALICO_DESERT))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_CRYSTAL_BELLS))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_FLICKER))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_DEEP_WOODS))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_NIGHT_MARKET))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SUBMARINE))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_MOVIE_THEATER))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_GINGER_ISLAND))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_LEOS_SONG))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_PROFESSOR_SNAILS_RADIO))
-               .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_SUMMIT_CELEBRATION));
+        addItems(ZAMTags.ENTERTAINMENT_MUSIC_DISCS,
+                ZAMItems.ENTERTAINMENT_GRAVITY_FALLS,
+                ZAMItems.ENTERTAINMENT_CARS,
+                ZAMItems.ENTERTAINMENT_INCREDIBLES,
+                ZAMItems.ENTERTAINMENT_AVENGERS,
+                ZAMItems.ENTERTAINMENT_LOTR,
+                ZAMItems.ENTERTAINMENT_POTC,
+                ZAMItems.ENTERTAINMENT_STRANGER_THINGS,
+                ZAMItems.ENTERTAINMENT_INDIANA_JONES,
+                ZAMItems.ENTERTAINMENT_AOT,
+                ZAMItems.ENTERTAINMENT_ONE_PIECE,
+                ZAMItems.ENTERTAINMENT_COWBOY_BEBOP,
+                ZAMItems.ENTERTAINMENT_MINION_MARCH,
+                ZAMItems.ENTERTAINMENT_STAR_WARS_DUEL_OF_THE_FATES,
+                ZAMItems.ENTERTAINMENT_STAR_WARS_CANTINA_BAND,
+                ZAMItems.ENTERTAINMENT_STAR_WARS_FORCE_MEDLEY,
+                ZAMItems.ENTERTAINMENT_JURASSIC_PARK,
+                ZAMItems.ENTERTAINMENT_HARRY_POTTER,
+                ZAMItems.ENTERTAINMENT_HTTYD,
+                ZAMItems.ENTERTAINMENT_INTERSTELLAR,
+                ZAMItems.ENTERTAINMENT_JJK,
+                ZAMItems.ENTERTAINMENT_DEMON_SLAYER,
+                ZAMItems.ENTERTAINMENT_ARCANE);
 
-        tag(ZAMTags.UNDERTALE_MUSIC_DISCS)
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_UNDERTALE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_FALLEN_DOWN))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_RUINS))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_HOME))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_HEARTACHE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_SANS))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_SNOWY))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_DOGSONG))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_SHOP))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_BONETROUSLE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_DUMMY))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_SPEAR_OF_JUSTICE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_ANOTHER_MEDIUM))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_SPIDER_DANCE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_ITS_RAINING_SOMEWHERE_ELSE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_DEATH_BY_GLAMOUR))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_ASGORE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_FINALE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_HOPES_AND_DREAMS))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_MEGALOVANIA));
+        addItems(ZAMTags.GAMING_MUSIC_DISCS,
+                ZAMItems.GAMING_WELCOME_TO_SNAXBURG,
+                ZAMItems.GAMING_TETRIS,
+                ZAMItems.GAMING_SKYRIM,
+                ZAMItems.GAMING_RUNESCAPE,
+                ZAMItems.GAMING_REPO,
+                ZAMItems.GAMING_RDR2_TRAIN_HEIST,
+                ZAMItems.GAMING_RDR2_HOUSE_SONG,
+                ZAMItems.GAMING_RDR2_A_QUIET_TIME,
+                ZAMItems.GAMING_DEADLOCK,
+                ZAMItems.GAMING_PVZ,
+                ZAMItems.GAMING_PIZZA_TIME,
+                ZAMItems.GAMING_FORTNITE,
+                ZAMItems.GAMING_DOOM,
+                ZAMItems.GAMING_CASTLEVANIA,
+                ZAMItems.GAMING_CELESTE,
+                ZAMItems.GAMING_BLOONS,
+                ZAMItems.GAMING_BALATRO,
+                ZAMItems.GAMING_JERMA,
+                ZAMItems.GAMING_CLASH,
+                ZAMItems.GAMING_FNAF,
+                ZAMItems.GAMING_JETPACK_JOYRIDE,
+                ZAMItems.GAMING_DESTINY,
+                ZAMItems.GAMING_THIS_IS_FNAF);
 
-        tag(ZAMTags.CASES)
-                .add(ZAMItems.getRK(ZAMItems.CASTLE_CRASHERS_CASE))
-                .add(ZAMItems.getRK(ZAMItems.COD_ZOMBIES_CASE))
-                .add(ZAMItems.getRK(ZAMItems.COUNTER_STRIKE_CASE))
-                .add(ZAMItems.getRK(ZAMItems.DRAGON_BALL_CASE))
-                .add(ZAMItems.getRK(ZAMItems.ENTERTAINMENT_CASE))
-                .add(ZAMItems.getRK(ZAMItems.GAMING_CASE))
-                .add(ZAMItems.getRK(ZAMItems.HALO_CASE))
-                .add(ZAMItems.getRK(ZAMItems.HOLIDAY_CASE))
-                .add(ZAMItems.getRK(ZAMItems.HXH_CASE))
-                .add(ZAMItems.getRK(ZAMItems.MINECRAFT_CASE))
-                .add(ZAMItems.getRK(ZAMItems.SPONGEBOB_CASE))
-                .add(ZAMItems.getRK(ZAMItems.STARDEW_VALLEY_CASE))
-                .add(ZAMItems.getRK(ZAMItems.UNDERTALE_CASE));
+        addItems(ZAMTags.HALO_MUSIC_DISCS,
+                ZAMItems.HALO_OVERTURE,
+                ZAMItems.HALO_MAIN_THEME,
+                ZAMItems.HALO_ONE_FINAL_EFFORT,
+                ZAMItems.HALO_WARTHOG_RUN,
+                ZAMItems.HALO_TO_GALAXY,
+                ZAMItems.HALO_FLOOD_THEME,
+                ZAMItems.HALO_COVENANT_DANCE,
+                ZAMItems.HALO_PERIL);
 
-        tag(ItemTags.SULFUR_CUBE_SWALLOWABLE)
-                .add(SEA_JELLY_ITEM_KEY);
+        addItems(ZAMTags.HXH_MUSIC_DISCS,
+                ZAMItems.HXH_HUNTING_FOR_YOUR_DREAM,
+                ZAMItems.HXH_ALL_I_NEED_IS_MONEY,
+                ZAMItems.HXH_HYORI_ITTAI,
+                ZAMItems.HXH_HISOKA_THEME,
+                ZAMItems.HXH_FROM_WHALE_ISLAND,
+                ZAMItems.HXH_BOYS_BE_COURAGEOUS,
+                ZAMItems.HXH_WORLD_OF_ADVENTURES,
+                ZAMItems.HXH_DEPARTURE);
 
-        tag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT)
-                .add(SEA_JELLY_ITEM_KEY);
+        addItems(ZAMTags.HOLIDAY_MUSIC_DISCS,
+                ZAMItems.HOLIDAY_WONDERFUL_TIME_OF_THE_YEAR,
+                ZAMItems.HOLIDAY_THE_CHRISTMAS_SONG,
+                ZAMItems.HOLIDAY_FELIZ_NAVIDAD,
+                ZAMItems.HOLIDAY_MARIAH_CAREY,
+                ZAMItems.HOLIDAY_ROCKIN_AROUND_THE_CHRISTMAS_TREE,
+                ZAMItems.HOLIDAY_JINGLE_BELL_ROCK,
+                ZAMItems.HOLIDAY_WHITE_CHRISTMAS,
+                ZAMItems.HOLIDAY_HEAVY_METAL_CHRISTMAS,
+                ZAMItems.HOLIDAY_LAST_CHRISTMAS);
+
+        addItems(ZAMTags.MINECRAFT_MUSIC_DISCS,
+                ZAMItems.MINECRAFT_MINECRAFT,
+                ZAMItems.MINECRAFT_SWEDEN,
+                ZAMItems.MINECRAFT_ARIA_MATH,
+                ZAMItems.MINECRAFT_HALLAND,
+                ZAMItems.MINECRAFT_DALARNA,
+                ZAMItems.MINECRAFT_SUBWOOFER_LULLABY,
+                ZAMItems.MINECRAFT_MICE_ON_VENUS,
+                ZAMItems.MINECRAFT_HAGGSTROM);
+
+        addItems(ZAMTags.SPONGEBOB_MUSIC_DISCS,
+                ZAMItems.SPONGEBOB_KRUSTY_KRAB,
+                ZAMItems.SPONGEBOB_THE_LINEMAN,
+                ZAMItems.SPONGEBOB_PUKA_A,
+                ZAMItems.SPONGEBOB_AWARD_WINNERS_A,
+                ZAMItems.SPONGEBOB_ANDY_ANNORAK,
+                ZAMItems.SPONGEBOB_SWEET_VICTORY,
+                ZAMItems.SPONGEBOB_JELLYFISH_JAM,
+                ZAMItems.SPONGEBOB_THE_RAKE,
+                ZAMItems.SPONGEBOB_HAWAIIAN_TRAIN,
+                ZAMItems.SPONGEBOB_GARYS_SONG,
+                ZAMItems.SPONGEBOB_CHILL_OUT,
+                ZAMItems.SPONGEBOB_MAUI_BEACH,
+                ZAMItems.SPONGEBOB_ME_FOR_YOU,
+                ZAMItems.SPONGEBOB_SURF_BUGGY,
+                ZAMItems.SPONGEBOB_DRUNKEN_SAILOR,
+                ZAMItems.SPONGEBOB_CHA_CHA_NOVA,
+                ZAMItems.SPONGEBOB_KELPY_G,
+                ZAMItems.SPONGEBOB_CHRISTMAS,
+                ZAMItems.SPONGEBOB_THEME_SONG);
+
+        addItems(ZAMTags.STARDEW_VALLEY_MUSIC_DISCS,
+                ZAMItems.STARDEW_VALLEY_OVERTURE,
+                ZAMItems.STARDEW_VALLEY_SPRING,
+                ZAMItems.STARDEW_VALLEY_SPRING_2,
+                ZAMItems.STARDEW_VALLEY_SPRING_3,
+                ZAMItems.STARDEW_VALLEY_PELICAN_TOWN,
+                ZAMItems.STARDEW_VALLEY_DISTANT_BANJO,
+                ZAMItems.STARDEW_VALLEY_SUMMER,
+                ZAMItems.STARDEW_VALLEY_SUMMER_2,
+                ZAMItems.STARDEW_VALLEY_SUMMER_3,
+                ZAMItems.STARDEW_VALLEY_ADVENTURE_GUILD,
+                ZAMItems.STARDEW_VALLEY_STARDROP_SALOON,
+                ZAMItems.STARDEW_VALLEY_LUAU_FESTIVAL,
+                ZAMItems.STARDEW_VALLEY_MOONLIGHT_JELLYFISH,
+                ZAMItems.STARDEW_VALLEY_FALL,
+                ZAMItems.STARDEW_VALLEY_FALL_2,
+                ZAMItems.STARDEW_VALLEY_FALL_3,
+                ZAMItems.STARDEW_VALLEY_LIBRARY,
+                ZAMItems.STARDEW_VALLEY_FAIR,
+                ZAMItems.STARDEW_VALLEY_SPIRITS_EVE,
+                ZAMItems.STARDEW_VALLEY_WINTER,
+                ZAMItems.STARDEW_VALLEY_WINTER_2,
+                ZAMItems.STARDEW_VALLEY_WINTER_3,
+                ZAMItems.STARDEW_VALLEY_WINTER_FESTIVAL,
+                ZAMItems.STARDEW_VALLEY_COUNTRY_SHOP,
+                ZAMItems.STARDEW_VALLEY_CALICO_DESERT,
+                ZAMItems.STARDEW_VALLEY_CRYSTAL_BELLS,
+                ZAMItems.STARDEW_VALLEY_FLICKER,
+                ZAMItems.STARDEW_VALLEY_DEEP_WOODS,
+                ZAMItems.STARDEW_VALLEY_NIGHT_MARKET,
+                ZAMItems.STARDEW_VALLEY_SUBMARINE,
+                ZAMItems.STARDEW_VALLEY_MOVIE_THEATER,
+                ZAMItems.STARDEW_VALLEY_GINGER_ISLAND,
+                ZAMItems.STARDEW_VALLEY_LEOS_SONG,
+                ZAMItems.STARDEW_VALLEY_PROFESSOR_SNAILS_RADIO,
+                ZAMItems.STARDEW_VALLEY_SUMMIT_CELEBRATION);
+
+        addItems(ZAMTags.UNDERTALE_MUSIC_DISCS,
+                ZAMItems.UNDERTALE_UNDERTALE,
+                ZAMItems.UNDERTALE_FALLEN_DOWN,
+                ZAMItems.UNDERTALE_RUINS,
+                ZAMItems.UNDERTALE_HOME,
+                ZAMItems.UNDERTALE_HEARTACHE,
+                ZAMItems.UNDERTALE_SANS,
+                ZAMItems.UNDERTALE_SNOWY,
+                ZAMItems.UNDERTALE_DOGSONG,
+                ZAMItems.UNDERTALE_SHOP,
+                ZAMItems.UNDERTALE_BONETROUSLE,
+                ZAMItems.UNDERTALE_DUMMY,
+                ZAMItems.UNDERTALE_SPEAR_OF_JUSTICE,
+                ZAMItems.UNDERTALE_ANOTHER_MEDIUM,
+                ZAMItems.UNDERTALE_SPIDER_DANCE,
+                ZAMItems.UNDERTALE_ITS_RAINING_SOMEWHERE_ELSE,
+                ZAMItems.UNDERTALE_DEATH_BY_GLAMOUR,
+                ZAMItems.UNDERTALE_ASGORE,
+                ZAMItems.UNDERTALE_FINALE,
+                ZAMItems.UNDERTALE_HOPES_AND_DREAMS,
+                ZAMItems.UNDERTALE_MEGALOVANIA);
 
         tag(ConventionalItemTags.MUSIC_DISCS)
                 .addTag(ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS)
@@ -320,5 +339,27 @@ public class ZAMItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .addTag(ZAMTags.SPONGEBOB_MUSIC_DISCS)
                 .addTag(ZAMTags.STARDEW_VALLEY_MUSIC_DISCS)
                 .addTag(ZAMTags.UNDERTALE_MUSIC_DISCS);
+
+        addItems(ZAMTags.CASES,
+                ZAMItems.CASTLE_CRASHERS_CASE,
+                ZAMItems.COD_ZOMBIES_CASE,
+                ZAMItems.COUNTER_STRIKE_CASE,
+                ZAMItems.DRAGON_BALL_CASE,
+                ZAMItems.ENTERTAINMENT_CASE,
+                ZAMItems.GAMING_CASE,
+                ZAMItems.HALO_CASE,
+                ZAMItems.HOLIDAY_CASE,
+                ZAMItems.HXH_CASE,
+                ZAMItems.MINECRAFT_CASE,
+                ZAMItems.SPONGEBOB_CASE,
+                ZAMItems.STARDEW_VALLEY_CASE,
+                ZAMItems.UNDERTALE_CASE);
+    }
+
+    private void addItems(TagKey<Item> key, ItemLike... items) {
+        var builder = tag(key);
+        for (ItemLike item : items) {
+            builder.add(ZAMItems.getRK(item.asItem()));
+        }
     }
 }

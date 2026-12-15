@@ -13,10 +13,14 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.registry.ZAMBlocks;
@@ -36,7 +40,34 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipes, recipeOutput) {
             @Override
             public void buildRecipes() {
-                fairyLanternRecipes(output);
+                recordRackRecipe(output, Blocks.OAK_PLANKS, ZAMBlocks.OAK_RECORD_RACK);
+                recordRackRecipe(output, Blocks.SPRUCE_PLANKS, ZAMBlocks.SPRUCE_RECORD_RACK);
+                recordRackRecipe(output, Blocks.BIRCH_PLANKS, ZAMBlocks.BIRCH_RECORD_RACK);
+                recordRackRecipe(output, Blocks.JUNGLE_PLANKS, ZAMBlocks.JUNGLE_RECORD_RACK);
+                recordRackRecipe(output, Blocks.ACACIA_PLANKS, ZAMBlocks.ACACIA_RECORD_RACK);
+                recordRackRecipe(output, Blocks.DARK_OAK_PLANKS, ZAMBlocks.DARK_OAK_RECORD_RACK);
+                recordRackRecipe(output, Blocks.MANGROVE_PLANKS, ZAMBlocks.MANGROVE_RECORD_RACK);
+                recordRackRecipe(output, Blocks.CHERRY_PLANKS, ZAMBlocks.CHERRY_RECORD_RACK);
+                recordRackRecipe(output, Blocks.PALE_OAK_PLANKS, ZAMBlocks.PALE_OAK_RECORD_RACK);
+                recordRackRecipe(output, Blocks.BAMBOO_PLANKS, ZAMBlocks.BAMBOO_RECORD_RACK);
+                recordRackRecipe(output, Blocks.CRIMSON_PLANKS, ZAMBlocks.CRIMSON_RECORD_RACK);
+                recordRackRecipe(output, Blocks.WARPED_PLANKS, ZAMBlocks.WARPED_RECORD_RACK);
+                recordRackRecipe(output, Blocks.POPLAR_PLANKS, ZAMBlocks.POPLAR_RECORD_RACK);
+                recordRackRecipe(output, ZAMBlocks.ELDER_PINE_PLANKS, ZAMBlocks.ELDER_PINE_RECORD_RACK);
+
+                collectionCaseRecipe(output, ZAMItems.CASTLE_CRASHERS_CASE, ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.COD_ZOMBIES_CASE, ZAMTags.COD_ZOMBIES_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.COUNTER_STRIKE_CASE, ZAMTags.COUNTER_STRIKE_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.DRAGON_BALL_CASE, ZAMTags.DRAGON_BALL_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.ENTERTAINMENT_CASE, ZAMTags.ENTERTAINMENT_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.GAMING_CASE, ZAMTags.GAMING_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.HALO_CASE, ZAMTags.HALO_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.HOLIDAY_CASE, ZAMTags.HOLIDAY_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.HXH_CASE, ZAMTags.HXH_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.MINECRAFT_CASE, ZAMTags.MINECRAFT_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.SPONGEBOB_CASE, ZAMTags.SPONGEBOB_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.STARDEW_VALLEY_CASE, ZAMTags.STARDEW_VALLEY_MUSIC_DISCS);
+                collectionCaseRecipe(output, ZAMItems.UNDERTALE_CASE, ZAMTags.UNDERTALE_MUSIC_DISCS);
 
                 trimSmithing(BuiltInRegistries.ITEM.getResourceKey(ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE).orElseThrow(), ZAMTrimPatterns.CREST, ResourceKey.create(Registries.RECIPE, ZAMMod.id("crest_smithing_trim")));
                 trimSmithing(BuiltInRegistries.ITEM.getResourceKey(ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE).orElseThrow(), ZAMTrimPatterns.DWELLER, ResourceKey.create(Registries.RECIPE, ZAMMod.id("dweller_smithing_trim")));
@@ -47,130 +78,14 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.GOLD_NUGGET)
                         .unlockedBy("has_case", has(ZAMTags.CASES)).save(output);
 
-                shaped(RecipeCategory.MISC, ZAMBlocks.OAK_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.OAK_PLANKS)
-                        .unlockedBy("has_record_for_oak_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.SPRUCE_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.SPRUCE_PLANKS)
-                        .unlockedBy("has_record_for_spruce_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.BIRCH_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.BIRCH_PLANKS)
-                        .unlockedBy("has_record_for_birch_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.JUNGLE_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.JUNGLE_PLANKS)
-                        .unlockedBy("has_record_for_jungle_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.ACACIA_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.ACACIA_PLANKS)
-                        .unlockedBy("has_record_for_acacia_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.DARK_OAK_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.DARK_OAK_PLANKS)
-                        .unlockedBy("has_record_for_dark_oak_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.MANGROVE_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.MANGROVE_PLANKS)
-                        .unlockedBy("has_record_for_mangrove_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.CHERRY_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.CHERRY_PLANKS)
-                        .unlockedBy("has_record_for_cherry_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.PALE_OAK_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.PALE_OAK_PLANKS)
-                        .unlockedBy("has_record_for_pale_oak_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.BAMBOO_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.BAMBOO_PLANKS)
-                        .unlockedBy("has_record_for_bamboo_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.CRIMSON_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.CRIMSON_PLANKS)
-                        .unlockedBy("has_record_for_crimson_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.WARPED_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.WARPED_PLANKS)
-                        .unlockedBy("has_record_for_warped_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.POPLAR_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', Blocks.POPLAR_PLANKS)
-                        .unlockedBy("has_record_for_poplar_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMBlocks.ELDER_PINE_RECORD_RACK)
-                        .group("zam:record_rack")
-                        .pattern("SSS")
-                        .pattern("WWW")
-                        .define('S', Items.STICK)
-                        .define('W', ZAMBlocks.ELDER_PINE_PLANKS)
-                        .unlockedBy("has_record_for_elder_pine_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
-
                 shaped(RecipeCategory.MISC, ZAMItems.RECORD_SLEEVE)
-                        .pattern("PPP")
-                        .pattern("PEP")
-                        .pattern("PPP")
+                        .pattern("PPP").pattern("PEP").pattern("PPP")
                         .define('P', Items.PAPER)
                         .define('E', Items.EMERALD)
                         .unlockedBy("has_record_for_record_sleeve", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
 
                 shaped(RecipeCategory.MISC, ZAMItems.MUSIC_BOX)
-                        .pattern("  G")
-                        .pattern("RDE")
-                        .pattern("PPP")
+                        .pattern("  G").pattern("RDE").pattern("PPP")
                         .define('P', ItemTags.PLANKS)
                         .define('R', Items.REPEATER)
                         .define('D', Items.DIAMOND)
@@ -179,155 +94,227 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_record_for_music_box", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
 
                 shaped(RecipeCategory.MISC, ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE, 2)
-                        .pattern("DCD")
-                        .pattern("DPD")
-                        .pattern("DDD")
+                        .pattern("DCD").pattern("DPD").pattern("DDD")
                         .define('D', Items.DIAMOND)
                         .define('C', ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE)
                         .define('P', ZAMItems.SEA_JELLY)
                         .unlockedBy("has_crest_template", has(ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE)).save(output);
 
                 shaped(RecipeCategory.MISC, ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE, 2)
-                        .pattern("DdD")
-                        .pattern("DSD")
-                        .pattern("DDD")
+                        .pattern("DdD").pattern("DSD").pattern("DDD")
                         .define('D', Items.DIAMOND)
                         .define('d', ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE)
                         .define('S', Items.STONE)
                         .unlockedBy("has_dweller_template", has(ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE)).save(output);
 
                 shaped(RecipeCategory.MISC, ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE, 2)
-                        .pattern("DFD")
-                        .pattern("DSD")
-                        .pattern("DDD")
+                        .pattern("DFD").pattern("DSD").pattern("DDD")
                         .define('D', Items.DIAMOND)
                         .define('F', ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE)
                         .define('S', Items.SNOW_BLOCK)
                         .unlockedBy("has_frosty_template", has(ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE)).save(output);
 
-                shaped(RecipeCategory.MISC, ZAMItems.CASTLE_CRASHERS_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_castle_crashers_case", has(ZAMTags.CASTLE_CRASHERS_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.COD_ZOMBIES_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.COD_ZOMBIES_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_cod_zombies_case", has(ZAMTags.COD_ZOMBIES_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.COUNTER_STRIKE_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.COUNTER_STRIKE_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_counter_strike_case", has(ZAMTags.COUNTER_STRIKE_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.DRAGON_BALL_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.DRAGON_BALL_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_dragon_ball_case", has(ZAMTags.DRAGON_BALL_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.ENTERTAINMENT_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.ENTERTAINMENT_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_entertainment_case", has(ZAMTags.ENTERTAINMENT_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.GAMING_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.GAMING_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_gaming_case", has(ZAMTags.GAMING_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.HALO_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.HALO_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_halo_case", has(ZAMTags.HALO_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.HOLIDAY_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.HOLIDAY_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_holiday_case", has(ZAMTags.HOLIDAY_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.HXH_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.HXH_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_hxh_case", has(ZAMTags.HXH_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.MINECRAFT_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.MINECRAFT_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_minecraft_case", has(ZAMTags.MINECRAFT_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.SPONGEBOB_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.SPONGEBOB_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_spongebob_case", has(ZAMTags.SPONGEBOB_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.STARDEW_VALLEY_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.STARDEW_VALLEY_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_stardew_valley_case", has(ZAMTags.STARDEW_VALLEY_MUSIC_DISCS)).save(output);
-
-                shaped(RecipeCategory.MISC, ZAMItems.UNDERTALE_CASE)
-                        .pattern("SS ")
-                        .pattern("SS ")
-                        .define('S', ZAMTags.UNDERTALE_MUSIC_DISCS)
-                        .unlockedBy("has_record_for_undertale_case", has(ZAMTags.UNDERTALE_MUSIC_DISCS)).save(output);
-
                 shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.SEA_JELLY_BLOCK)
-                        .pattern("JJJ")
-                        .pattern("JJJ")
-                        .pattern("JJJ")
+                        .pattern("JJJ").pattern("JJJ").pattern("JJJ")
                         .define('J', ZAMItems.SEA_JELLY)
-                        .unlockedBy("has_sea_jelly", has(ZAMItems.SEA_JELLY))
-                        .save(output);
+                        .unlockedBy("has_sea_jelly", has(ZAMItems.SEA_JELLY)).save(output);
 
                 shapeless(RecipeCategory.FOOD, ZAMItems.SEA_JELLY, 9)
                         .requires(ZAMBlocks.SEA_JELLY_BLOCK)
-                        .unlockedBy("has_sea_jelly_block", has(ZAMBlocks.SEA_JELLY_BLOCK))
+                        .unlockedBy("has_sea_jelly_block", has(ZAMBlocks.SEA_JELLY_BLOCK)).save(output);
+
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.ELDER_PINE_PLANKS, 4)
+                        .requires(ZAMTags.ELDER_PINE_LOGS)
+                        .group("planks")
+                        .unlockedBy("has_logs", has(ZAMTags.ELDER_PINE_LOGS)).save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.ELDER_PINE_WOOD, 3)
+                        .pattern("LL").pattern("LL")
+                        .define('L', ZAMBlocks.ELDER_PINE_LOG)
+                        .group("bark")
+                        .unlockedBy("has_log", has(ZAMBlocks.ELDER_PINE_LOG)).save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.STRIPPED_ELDER_PINE_WOOD, 3)
+                        .pattern("LL").pattern("LL")
+                        .define('L', ZAMBlocks.STRIPPED_ELDER_PINE_LOG)
+                        .group("bark")
+                        .unlockedBy("has_log", has(ZAMBlocks.STRIPPED_ELDER_PINE_LOG)).save(output);
+
+                stairRecipe(output, ZAMBlocks.ELDER_PINE_PLANKS, ZAMBlocks.ELDER_PINE_STAIRS, "wooden_stairs");
+                slabRecipe(output, ZAMBlocks.ELDER_PINE_PLANKS, ZAMBlocks.ELDER_PINE_SLAB, "wooden_slab");
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.ELDER_PINE_FENCE, 3)
+                        .pattern("PSP").pattern("PSP")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .define('S', Items.STICK)
+                        .group("wooden_fence")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.REDSTONE, ZAMBlocks.ELDER_PINE_FENCE_GATE)
+                        .pattern("SPS").pattern("SPS")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .define('S', Items.STICK)
+                        .group("wooden_fence_gate")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.REDSTONE, ZAMBlocks.ELDER_PINE_DOOR, 3)
+                        .pattern("PP").pattern("PP").pattern("PP")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .group("wooden_door")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.REDSTONE, ZAMBlocks.ELDER_PINE_TRAPDOOR, 2)
+                        .pattern("PPP").pattern("PPP")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .group("wooden_trapdoor")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shapeless(RecipeCategory.REDSTONE, ZAMBlocks.ELDER_PINE_BUTTON)
+                        .requires(ZAMBlocks.ELDER_PINE_PLANKS)
+                        .group("wooden_button")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.REDSTONE, ZAMBlocks.ELDER_PINE_PRESSURE_PLATE)
+                        .pattern("PP")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .group("wooden_pressure_plate")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMItems.ELDER_PINE_SIGN, 3)
+                        .pattern("PPP").pattern("PPP").pattern(" S ")
+                        .define('P', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .define('S', Items.STICK)
+                        .group("sign")
+                        .unlockedBy("has_planks", has(ZAMBlocks.ELDER_PINE_PLANKS)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMItems.ELDER_PINE_HANGING_SIGN, 6)
+                        .pattern("C C").pattern("LLL").pattern("LLL")
+                        .define('C', Items.IRON_CHAIN)
+                        .define('L', ZAMBlocks.STRIPPED_ELDER_PINE_LOG)
+                        .group("hanging_sign")
+                        .unlockedBy("has_stripped_log", has(ZAMBlocks.STRIPPED_ELDER_PINE_LOG)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.ELDER_PINE_SHELF, 6)
+                        .pattern("LLL").pattern("   ").pattern("LLL")
+                        .define('L', ZAMBlocks.STRIPPED_ELDER_PINE_LOG)
+                        .group("wooden_shelf")
+                        .unlockedBy("has_stripped_log", has(ZAMBlocks.STRIPPED_ELDER_PINE_LOG)).save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.PINECONE_BLOCK)
+                        .pattern("PPP").pattern("PPP").pattern("PPP")
+                        .define('P', ZAMBlocks.PINECONE)
+                        .unlockedBy("has_pinecone", has(ZAMBlocks.PINECONE)).save(output);
+
+                shapeless(RecipeCategory.DECORATIONS, ZAMBlocks.PINECONE, 9)
+                        .requires(ZAMBlocks.PINECONE_BLOCK)
+                        .unlockedBy("has_pinecone_block", has(ZAMBlocks.PINECONE_BLOCK)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.WILL_O_LANTERN)
+                        .pattern("P").pattern("T")
+                        .define('P', ZAMBlocks.CARVED_PINECONE_BLOCK)
+                        .define('T', Items.SOUL_TORCH)
+                        .unlockedBy("has_carved_pinecone", has(ZAMBlocks.CARVED_PINECONE_BLOCK)).save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.PINECONE_SHINGLES, 4)
+                        .pattern("PP").pattern("PP")
+                        .define('P', ZAMBlocks.PINECONE)
+                        .unlockedBy("has_pinecone", has(ZAMBlocks.PINECONE)).save(output);
+
+                stairRecipe(output, ZAMBlocks.PINECONE_SHINGLES, ZAMBlocks.PINECONE_SHINGLE_STAIRS, "pinecone_shingle_stairs");
+                slabRecipe(output, ZAMBlocks.PINECONE_SHINGLES, ZAMBlocks.PINECONE_SHINGLE_SLAB, "pinecone_shingle_slabs");
+
+                for (DyeColor color : DyeColor.values()) {
+                    Block shingles = ZAMBlocks.DYED_PINECONE_SHINGLES.pick(color);
+                    Block stairs = ZAMBlocks.DYED_PINECONE_SHINGLE_STAIRS.pick(color);
+                    Block slab = ZAMBlocks.DYED_PINECONE_SHINGLE_SLABS.pick(color);
+
+                    shaped(RecipeCategory.BUILDING_BLOCKS, shingles, 8)
+                            .pattern("SSS").pattern("SDS").pattern("SSS")
+                            .define('S', ZAMBlocks.PINECONE_SHINGLES)
+                            .define('D', Items.DYE.pick(color))
+                            .group("zam:dyed_pinecone_shingles")
+                            .unlockedBy("has_shingles", has(ZAMBlocks.PINECONE_SHINGLES)).save(output);
+
+                    stairRecipe(output, shingles, stairs, "pinecone_shingle_stairs");
+                    slabRecipe(output, shingles, slab, "pinecone_shingle_slabs");
+
+                    shaped(RecipeCategory.DECORATIONS, ZAMBlocks.FAIRY_LANTERNS.pick(color), 4)
+                            .pattern("PGP").pattern("PDP").pattern("PRP")
+                            .define('P', ZAMBlocks.PINECONE)
+                            .define('G', Items.GLOW_BERRIES)
+                            .define('D', Items.DYE.pick(color))
+                            .define('R', Ingredient.of(Items.RESIN_CLUMP, Items.HONEYCOMB))
+                            .group("zam:fairy_lantern")
+                            .unlockedBy("has_pinecone", has(ZAMBlocks.PINECONE)).save(output);
+                }
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.CRATE)
+                        .pattern("PPP").pattern("PSP").pattern("PPP")
+                        .define('P', ItemTags.PLANKS)
+                        .define('S', Items.STRING)
+                        .unlockedBy("has_planks", has(ItemTags.PLANKS)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.COPPER_CAMPFIRE)
+                        .pattern(" S ").pattern("SCS").pattern("LLL")
+                        .define('S', Items.STICK)
+                        .define('C', Items.COPPER_INGOT)
+                        .define('L', ItemTags.LOGS)
+                        .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.CARVED_WING, 2)
+                        .pattern("F F").pattern("FPF").pattern(" F ")
+                        .define('F', Items.FEATHER)
+                        .define('P', ZAMBlocks.PINECONE)
+                        .unlockedBy("has_pinecone", has(ZAMBlocks.PINECONE)).save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ZAMBlocks.DREAM_CATCHER)
+                        .pattern("SPS").pattern("FsF").pattern(" F ")
+                        .define('P', ZAMBlocks.PINECONE)
+                        .define('S', Items.STICK)
+                        .define('s', Items.STRING)
+                        .define('F', Items.FEATHER)
+                        .unlockedBy("has_feather", has(Items.FEATHER)).save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.FISH_CRATE)
+                        .pattern("FFF").pattern("FFF").pattern("FFF")
+                        .define('F', Ingredient.of(Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.PUFFERFISH))
+                        .unlockedBy("has_cod", has(Items.COD))
+                        .unlockedBy("has_salmon", has(Items.SALMON))
+                        .unlockedBy("has_tropical_fish", has(Items.TROPICAL_FISH))
+                        .unlockedBy("has_pufferfish", has(Items.PUFFERFISH))
                         .save(output);
             }
 
-            private void fairyLanternRecipes(RecipeOutput output) {
-                fairyLanternRecipe(output, Items.DYE.black(), ZAMBlocks.FAIRY_LANTERNS.black());
-                fairyLanternRecipe(output, Items.DYE.blue(), ZAMBlocks.FAIRY_LANTERNS.blue());
-                fairyLanternRecipe(output, Items.DYE.brown(), ZAMBlocks.FAIRY_LANTERNS.brown());
-                fairyLanternRecipe(output, Items.DYE.cyan(), ZAMBlocks.FAIRY_LANTERNS.cyan());
-                fairyLanternRecipe(output, Items.DYE.gray(), ZAMBlocks.FAIRY_LANTERNS.gray());
-                fairyLanternRecipe(output, Items.DYE.green(), ZAMBlocks.FAIRY_LANTERNS.green());
-                fairyLanternRecipe(output, Items.DYE.lightBlue(), ZAMBlocks.FAIRY_LANTERNS.lightBlue());
-                fairyLanternRecipe(output, Items.DYE.lightGray(), ZAMBlocks.FAIRY_LANTERNS.lightGray());
-                fairyLanternRecipe(output, Items.DYE.lime(), ZAMBlocks.FAIRY_LANTERNS.lime());
-                fairyLanternRecipe(output, Items.DYE.magenta(), ZAMBlocks.FAIRY_LANTERNS.magenta());
-                fairyLanternRecipe(output, Items.DYE.orange(), ZAMBlocks.FAIRY_LANTERNS.orange());
-                fairyLanternRecipe(output, Items.DYE.pink(), ZAMBlocks.FAIRY_LANTERNS.pink());
-                fairyLanternRecipe(output, Items.DYE.purple(), ZAMBlocks.FAIRY_LANTERNS.purple());
-                fairyLanternRecipe(output, Items.DYE.red(), ZAMBlocks.FAIRY_LANTERNS.red());
-                fairyLanternRecipe(output, Items.DYE.white(), ZAMBlocks.FAIRY_LANTERNS.white());
-                fairyLanternRecipe(output, Items.DYE.yellow(), ZAMBlocks.FAIRY_LANTERNS.yellow());
+            private void recordRackRecipe(RecipeOutput output, ItemLike planks, ItemLike rack) {
+                shaped(RecipeCategory.MISC, rack)
+                        .group("zam:record_rack")
+                        .pattern("SSS").pattern("WWW")
+                        .define('S', Items.STICK)
+                        .define('W', planks)
+                        .unlockedBy("has_record_for_" + BuiltInRegistries.ITEM.getKey(rack.asItem()).getPath(), has(ConventionalItemTags.MUSIC_DISCS)).save(output);
             }
 
-            private void fairyLanternRecipe(RecipeOutput output, ItemLike dye, ItemLike lantern) {
-                shaped(RecipeCategory.DECORATIONS, lantern, 4)
-                        .group("zam:fairy_lantern")
-                        .pattern("LGL")
-                        .pattern("LDL")
-                        .pattern("LRL")
-                        .define('L', Items.LEAF_LITTER)
-                        .define('G', Items.GLOW_BERRIES)
-                        .define('D', dye)
-                        .define('R', Ingredient.of(Items.RESIN_CLUMP, Items.HONEYCOMB))
-                        .unlockedBy("has_leaf_litter_for_fairy_lantern", has(Items.LEAF_LITTER))
-                        .save(output);
+            private void collectionCaseRecipe(RecipeOutput output, ItemLike collectionCase, TagKey<Item> discs) {
+                shaped(RecipeCategory.MISC, collectionCase)
+                        .pattern("SS").pattern("SS")
+                        .define('S', discs)
+                        .unlockedBy("has_record_for_" + BuiltInRegistries.ITEM.getKey(collectionCase.asItem()).getPath(), has(discs)).save(output);
+            }
+
+            private void stairRecipe(RecipeOutput output, ItemLike base, ItemLike stairs, String group) {
+                shaped(RecipeCategory.BUILDING_BLOCKS, stairs, 4)
+                        .pattern("B  ").pattern("BB ").pattern("BBB")
+                        .define('B', base)
+                        .group(group)
+                        .unlockedBy("has_base", has(base)).save(output);
+            }
+
+            private void slabRecipe(RecipeOutput output, ItemLike base, ItemLike slab, String group) {
+                shaped(RecipeCategory.BUILDING_BLOCKS, slab, 6)
+                        .pattern("BBB")
+                        .define('B', base)
+                        .group(group)
+                        .unlockedBy("has_base", has(base)).save(output);
             }
         };
     }

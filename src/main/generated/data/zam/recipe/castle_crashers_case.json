@@ -4,8 +4,8 @@
     "S": "#zam:castle_crashers_music_discs"
   },
   "pattern": [
-    "SS ",
-    "SS "
+    "SS",
+    "SS"
   ],
   "result": {
     "id": "zam:castle_crashers_case"

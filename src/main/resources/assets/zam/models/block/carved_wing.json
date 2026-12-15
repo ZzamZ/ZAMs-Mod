@@ -2,7 +2,7 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "texture": "zam:block/elder_wing",
+    "texture": "zam:block/carved_wing",
     "particle": "#texture"
   },
   "elements": [

@@ -4,8 +4,8 @@
     "S": "#zam:undertale_music_discs"
   },
   "pattern": [
-    "SS ",
-    "SS "
+    "SS",
+    "SS"
   ],
   "result": {
     "id": "zam:undertale_case"

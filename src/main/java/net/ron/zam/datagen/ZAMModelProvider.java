@@ -8,6 +8,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.world.item.DyeColor;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.registry.ZAMBlocks;
 import net.ron.zam.registry.ZAMCosmetics;
@@ -24,22 +25,12 @@ public class ZAMModelProvider  extends FabricModelProvider {
         blockModelGenerators.createChest(ZAMBlocks.MARINERS_FORTUNE, ZAMBlocks.MARINERS_FORTUNE, ZAMMod.id("mariners_fortune"), false);
 
         blockModelGenerators.family(ZAMBlocks.PINECONE_SHINGLES).slab(ZAMBlocks.PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.WHITE_PINECONE_SHINGLES).slab(ZAMBlocks.WHITE_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.WHITE_PINECONE_SHINGLE_STAIRS );
 
-        blockModelGenerators.family(ZAMBlocks.LIGHT_GRAY_PINECONE_SHINGLES).slab(ZAMBlocks.LIGHT_GRAY_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.LIGHT_GRAY_PINECONE_SHINGLE_STAIRS);blockModelGenerators.family(ZAMBlocks.GRAY_PINECONE_SHINGLES).slab(ZAMBlocks.GRAY_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.GRAY_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.BLACK_PINECONE_SHINGLES).slab(ZAMBlocks.BLACK_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.BLACK_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.BROWN_PINECONE_SHINGLES).slab(ZAMBlocks.BROWN_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.BROWN_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.RED_PINECONE_SHINGLES).slab(ZAMBlocks.RED_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.RED_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.ORANGE_PINECONE_SHINGLES).slab(ZAMBlocks.ORANGE_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.ORANGE_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.YELLOW_PINECONE_SHINGLES).slab(ZAMBlocks.YELLOW_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.YELLOW_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.LIME_PINECONE_SHINGLES).slab(ZAMBlocks.LIME_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.LIME_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.GREEN_PINECONE_SHINGLES).slab(ZAMBlocks.GREEN_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.GREEN_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.CYAN_PINECONE_SHINGLES).slab(ZAMBlocks.CYAN_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.CYAN_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.LIGHT_BLUE_PINECONE_SHINGLES).slab(ZAMBlocks.LIGHT_BLUE_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.LIGHT_BLUE_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.BLUE_PINECONE_SHINGLES).slab(ZAMBlocks.BLUE_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.BLUE_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.PURPLE_PINECONE_SHINGLES).slab(ZAMBlocks.PURPLE_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.PURPLE_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.MAGENTA_PINECONE_SHINGLES).slab(ZAMBlocks.MAGENTA_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.MAGENTA_PINECONE_SHINGLE_STAIRS);
-        blockModelGenerators.family(ZAMBlocks.PINK_PINECONE_SHINGLES).slab(ZAMBlocks.PINK_PINECONE_SHINGLE_SLAB).stairs(ZAMBlocks.PINK_PINECONE_SHINGLE_STAIRS);
+        for (DyeColor color : DyeColor.values()) {
+            blockModelGenerators.family(ZAMBlocks.DYED_PINECONE_SHINGLES.pick(color))
+                    .slab(ZAMBlocks.DYED_PINECONE_SHINGLE_SLABS.pick(color))
+                    .stairs(ZAMBlocks.DYED_PINECONE_SHINGLE_STAIRS.pick(color));
+        }
 
         blockModelGenerators.createCampfires(ZAMBlocks.COPPER_CAMPFIRE);
         blockModelGenerators.createFloorFireModels(ZAMBlocks.COPPER_FIRE);
@@ -47,6 +38,7 @@ public class ZAMModelProvider  extends FabricModelProvider {
         blockModelGenerators.createTopFireModels(ZAMBlocks.COPPER_FIRE);
 
         blockModelGenerators.family(ZAMBlocks.ELDER_PINE_PLANKS).generateFor(new BlockFamily.Builder(ZAMBlocks.ELDER_PINE_PLANKS)
+                .strippedLog(ZAMBlocks.STRIPPED_ELDER_PINE_LOG)
                 .stairs(ZAMBlocks.ELDER_PINE_STAIRS)
                 .slab(ZAMBlocks.ELDER_PINE_SLAB)
                 .fence(ZAMBlocks.ELDER_PINE_FENCE)
@@ -65,7 +57,6 @@ public class ZAMModelProvider  extends FabricModelProvider {
         blockModelGenerators.createTrivialBlock(ZAMBlocks.ELDER_PINE_LEAVES, TexturedModel.LEAVES);
         blockModelGenerators.createCrossBlockWithDefaultItem(ZAMBlocks.ELDER_PINE_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 
-
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ZAMBlocks.POTTED_ELDER_PINE_SAPLING,
                 BlockModelGenerators.plainVariant(BlockModelGenerators.PlantType.NOT_TINTED.getCrossPot().create(ZAMBlocks.POTTED_ELDER_PINE_SAPLING, TextureMapping.plant(TextureMapping.getBlockTexture(ZAMBlocks.ELDER_PINE_SAPLING)), blockModelGenerators.modelOutput))));
     }
@@ -73,6 +64,9 @@ public class ZAMModelProvider  extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(ZAMItems.MUSIC_DISC_DOG, ModelTemplates.MUSIC_DISC);
+
+        itemModelGenerators.generateFlatItem(ZAMItems.ELDER_PINE_BOAT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ZAMItems.ELDER_PINE_CHEST_BOAT, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);

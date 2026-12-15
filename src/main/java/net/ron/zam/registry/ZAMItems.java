@@ -2,6 +2,7 @@ package net.ron.zam.registry;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -38,6 +39,8 @@ public class ZAMItems {
 
     public static final Item ELDER_PINE_SIGN = registerItem("elder_pine_sign", properties -> new StandingAndWallBlockItem(ZAMBlocks.ELDER_PINE_SIGN, ZAMBlocks.ELDER_PINE_WALL_SIGN, Direction.DOWN, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText()));
     public static final Item ELDER_PINE_HANGING_SIGN = registerItem("elder_pine_hanging_sign", properties -> new HangingSignItem(ZAMBlocks.ELDER_PINE_HANGING_SIGN, ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN, properties.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText()));
+    public static final Item ELDER_PINE_BOAT = registerItem("elder_pine_boat", properties -> new BoatItem(properties.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ZAMEntityTypes.ELDER_PINE_BOAT).dispensed(DispenseBehaviorIds.BOAT)));
+    public static final Item ELDER_PINE_CHEST_BOAT = registerItem("elder_pine_chest_boat", properties -> new BoatItem(properties.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ZAMEntityTypes.ELDER_PINE_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT)));
 
     public static final Item SWORD_COSMETIC_PATTERN = registerItem("sword_cosmetic_pattern", properties -> new CosmeticPatternItem(CosmeticTarget.SWORD, properties.rarity(Rarity.RARE)));
     public static final Item PICKAXE_COSMETIC_PATTERN = registerItem("pickaxe_cosmetic_pattern", properties -> new CosmeticPatternItem(CosmeticTarget.PICKAXE, properties.rarity(Rarity.RARE)));

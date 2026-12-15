@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "zam:block/elder_wing",
+      "model": "zam:block/carved_wing",
       "y": 90
     },
     "facing=north": {
-      "model": "zam:block/elder_wing"
+      "model": "zam:block/carved_wing"
     },
     "facing=south": {
-      "model": "zam:block/elder_wing",
+      "model": "zam:block/carved_wing",
       "y": 180
     },
     "facing=west": {
-      "model": "zam:block/elder_wing",
+      "model": "zam:block/carved_wing",
       "y": 270
     }
   }

@@ -4,8 +4,8 @@
     "S": "#zam:minecraft_music_discs"
   },
   "pattern": [
-    "SS ",
-    "SS "
+    "SS",
+    "SS"
   ],
   "result": {
     "id": "zam:minecraft_case"

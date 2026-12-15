@@ -1,18 +1,18 @@
 package net.ron.zam.common.block.crate;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -46,26 +46,22 @@ public class CrateBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return insertItems(stack, state, level, pos, player, player.isSecondaryUseActive());
-    }
-
-    public InteractionResult insertItems(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, boolean entireStack) {
-        if (stack.isEmpty()) return InteractionResult.PASS;
+        if (stack.isEmpty() || player.isSecondaryUseActive()) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof CrateBlockEntity crate)) return InteractionResult.PASS;
 
         if (level instanceof ServerLevel serverLevel) {
-            int inserted = crate.insert(player.hasInfiniteMaterials() ? stack.copy() : stack, entireStack);
+            int inserted = crate.insert(player.hasInfiniteMaterials() ? stack.copy() : stack);
 
             if (inserted > 0) {
-                float pitch = 0.8F + crate.getFullness() * 0.4F;
-
-                serverLevel.playSound(null, pos, ZAMSounds.CRATE_INSERT, SoundSource.BLOCKS, 0.35F, pitch);
-                serverLevel.playSound(null, pos, ZAMSounds.CRATE_INSERT_OVERLAY, SoundSource.BLOCKS, 0.6F, pitch);
-                serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5D, pos.getY() + 1.05D, pos.getZ() + 0.5D, 5, 0.2D, 0.05D, 0.2D, 0.02D);
+                float pitch = 0.9F + level.getRandom().nextFloat() * 0.2F;
+                serverLevel.playSound(null, pos, ZAMSounds.CRATE_INSERT, SoundSource.BLOCKS, 0.8F, pitch);
+                serverLevel.playSound(null, pos, ZAMSounds.CRATE_INSERT_OVERLAY, SoundSource.BLOCKS, 0.7F, pitch);
                 serverLevel.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                 serverLevel.updateNeighbourForOutputSignal(pos, this);
             } else {
-                serverLevel.playSound(null, pos, ZAMSounds.CRATE_FULL, SoundSource.BLOCKS, 0.8F, 1.0F);
+                float pitch = 0.95F + level.getRandom().nextFloat() * 0.1F;
+                serverLevel.playSound(null, pos, ZAMSounds.CRATE_FULL, SoundSource.BLOCKS, 0.35F, pitch);
+                serverLevel.playSound(null, pos, ZAMSounds.CRATE_FULL_OVERLAY, SoundSource.BLOCKS, 0.6F, pitch);
             }
         }
 
@@ -75,36 +71,45 @@ public class CrateBlock extends BaseEntityBlock {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
+        if (!(params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CrateBlockEntity crate) || crate.isEmpty()) return drops;
 
-        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CrateBlockEntity crate && !crate.isEmpty()) {
-            if (params.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof Player player && player.isShiftKeyDown()) {
-                return crate.getContents().itemCopies().toList();
-            }
+        var tool = params.getOptionalParameter(LootContextParams.TOOL);
+        var silkTouch = params.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
 
+        if (tool != null && EnchantmentHelper.getItemEnchantmentLevel(silkTouch, tool) > 0) {
             for (ItemStack stack : drops) {
                 if (stack.is(asItem())) stack.applyComponents(crate.collectComponents());
             }
+            return drops;
         }
 
-        return drops;
+        return crate.getContents().itemCopies().toList();
+    }
+
+    @Override
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool) {
+        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+
+        if (level instanceof ServerLevel serverLevel && blockEntity instanceof CrateBlockEntity crate && !crate.isEmpty()) {
+            var silkTouch = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
+            if (EnchantmentHelper.getItemEnchantmentLevel(silkTouch, tool) == 0) playSmashSound(serverLevel, pos);
+        }
     }
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level instanceof ServerLevel serverLevel && player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof CrateBlockEntity crate && !crate.isEmpty()) {
-            if (player.isShiftKeyDown()) {
-                crate.getContents().itemCopies().forEach(stack -> Block.popResource(serverLevel, pos, stack));
-            } else {
-                ItemStack stack = new ItemStack(this);
-                stack.applyComponents(crate.collectComponents());
-
-                ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, stack);
-                entity.setDefaultPickUpDelay();
-                level.addFreshEntity(entity);
-            }
+            crate.getContents().itemCopies().forEach(stack -> Block.popResource(serverLevel, pos, stack));
+            playSmashSound(serverLevel, pos);
         }
 
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    private void playSmashSound(ServerLevel level, BlockPos pos) {
+        float pitch = 0.9F + level.getRandom().nextFloat() * 0.2F;
+        level.playSound(null, pos, ZAMSounds.CRATE_SMASH, SoundSource.BLOCKS, 0.85F, pitch);
+        level.playSound(null, pos, ZAMSounds.CRATE_SMASH_OVERLAY, SoundSource.BLOCKS, 0.15F, pitch);
     }
 
     @Override
