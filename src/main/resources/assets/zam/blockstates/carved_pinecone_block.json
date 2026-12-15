@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "zam:block/carved_pinecone_block",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north": {
+      "model": "zam:block/carved_pinecone_block",
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "zam:block/carved_pinecone_block",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "zam:block/carved_pinecone_block",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

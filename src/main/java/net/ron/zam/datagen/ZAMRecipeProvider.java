@@ -151,6 +151,14 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
                         .define('W', Blocks.POPLAR_PLANKS)
                         .unlockedBy("has_record_for_poplar_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
 
+                shaped(RecipeCategory.MISC, ZAMBlocks.ELDER_PINE_RECORD_RACK)
+                        .group("zam:record_rack")
+                        .pattern("SSS")
+                        .pattern("WWW")
+                        .define('S', Items.STICK)
+                        .define('W', ZAMBlocks.ELDER_PINE_PLANKS)
+                        .unlockedBy("has_record_for_elder_pine_record_rack", has(ConventionalItemTags.MUSIC_DISCS)).save(output);
+
                 shaped(RecipeCategory.MISC, ZAMItems.RECORD_SLEEVE)
                         .pattern("PPP")
                         .pattern("PEP")

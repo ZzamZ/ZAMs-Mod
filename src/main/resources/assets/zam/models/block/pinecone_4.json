@@ -1,0 +1,57 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "zam:block/pinecone",
+    "pinecone": "zam:block/pinecone"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [6, 3, 6],
+      "faces": {
+        "north": {"texture": "#pinecone"},
+        "east": {"texture": "#pinecone"},
+        "south": {"texture": "#pinecone"},
+        "west": {"texture": "#pinecone"},
+        "up": {"texture": "#pinecone"},
+        "down": {"texture": "#pinecone"}
+      }
+    },
+    {
+      "from": [10, 0, 2],
+      "to": [14, 3, 6],
+      "faces": {
+        "north": {"texture": "#pinecone"},
+        "east": {"texture": "#pinecone"},
+        "south": {"texture": "#pinecone"},
+        "west": {"texture": "#pinecone"},
+        "up": {"texture": "#pinecone"},
+        "down": {"texture": "#pinecone"}
+      }
+    },
+    {
+      "from": [10, 0, 10],
+      "to": [14, 3, 14],
+      "faces": {
+        "north": {"texture": "#pinecone"},
+        "east": {"texture": "#pinecone"},
+        "south": {"texture": "#pinecone"},
+        "west": {"texture": "#pinecone"},
+        "up": {"texture": "#pinecone"},
+        "down": {"texture": "#pinecone"}
+      }
+    },
+    {
+      "from": [2, 0, 10],
+      "to": [6, 3, 14],
+      "faces": {
+        "north": {"texture": "#pinecone"},
+        "east": {"texture": "#pinecone"},
+        "south": {"texture": "#pinecone"},
+        "west": {"texture": "#pinecone"},
+        "up": {"texture": "#pinecone"},
+        "down": {"texture": "#pinecone"}
+      }
+    }
+  ]
+}

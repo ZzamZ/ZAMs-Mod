@@ -15,6 +15,12 @@ public class ZAMSounds {
 
     public static final SoundEvent MUSIC_DISC_DOG = registerSoundEvent("music_disc_dog");
 
+    public static final SoundEvent PINECONE_NOTE = registerSoundEvent("block.pinecone.note");
+    public static final SoundEvent CRATE_INSERT = registerSoundEvent("block.crate.insert");
+    public static final SoundEvent CRATE_INSERT_OVERLAY = registerSoundEvent("block.crate.insert_overlay");
+    public static final SoundEvent CRATE_FULL = registerSoundEvent("block.crate.full");
+    public static final SoundEvent CRATE_FULL_OVERLAY = registerSoundEvent("block.crate.full_overlay");
+
     //Castle Crashers
     public static final SoundEvent CASTLE_CRASHERS_FOUR_BRAVE_CHAMPS = registerSoundEvent("castle_crashers.four_brave_champs");
     public static final SoundEvent CASTLE_CRASHERS_FLUTEY = registerSoundEvent("castle_crashers.flutey");

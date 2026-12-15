@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	ZAM's Mod/
+// 26.4	-999999999-01-01T00:00:00	ZAM's Mod/
 5fb97de098819ec7f63ba72a12eee97d854f1dc4 data/zam/enchantment/double_catch.json
 8b31cec8e05fd67625df19ee96e20690440ecf28 data/zam/enchantment/reeling.json
 ba4eda9a7d14a654bee3eb1e320c743f54c9dcaf data/zam/jukebox_song/castle_crashers_archetype.json
@@ -126,7 +126,7 @@ b7bda3baaef045960cfcd154b0a7db57f1b79094 data/zam/jukebox_song/holiday_heavy_met
 29f3c2bd3e112991c9976272c4f927fdaaba1b2e data/zam/jukebox_song/holiday_mariah_carey.json
 c5d6b949b6f6c4f4faf36b96ed8ebdfbbfdaec0a data/zam/jukebox_song/holiday_rockin_around_the_christmas_tree.json
 1d6afcc7da02c096d21f70b08804f6122f1b19ea data/zam/jukebox_song/holiday_the_christmas_song.json
-1ce9c5af6103915079198ec4fa772a81228e5ba7 data/zam/jukebox_song/holiday_white_christmas.json
+4f32004fed78cb3c8ea4211104c5ac5a42c76b64 data/zam/jukebox_song/holiday_white_christmas.json
 6fbb52416279dfc929159c07c84075c1340f8797 data/zam/jukebox_song/holiday_wonderful_time_of_the_year.json
 fbf3fac736c020483b550f57d611ad5218f3d79f data/zam/jukebox_song/hxh_all_i_need_is_money.json
 e6feea6b776875d1a81d7f080b04b09a5ed6d88d data/zam/jukebox_song/hxh_boys_be_courageous.json
@@ -226,3 +226,4 @@ ccde16d2f08116d92f5ff23c5a178dd61660c2c9 data/zam/jukebox_song/undertale_underta
 d83df339b08c1044bee4ab8d507b576ec500e1fd data/zam/villager_trade/wandering_trader/common/emerald_sea_jelly.json
 865988659d496b8ebe1510eb33ea3c5efbf7c94b data/zam/villager_trade/wandering_trader/uncommon/emerald_case_key.json
 5844d8e6879ee9e857d40fe4659b2757a5a914b4 data/zam/wolf_variant/honey.json
+acaa343c28aa6fb055e725d07714aa63e87a44e8 data/zam/worldgen/feature/elder_pine.json

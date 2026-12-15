@@ -1,6 +1,17 @@
-// 26.3	-999999999-01-01T00:00:00	ZAM's Mod/Tags for minecraft:block
-4c5a4132e8feb7bf2b4f3586411271b164e521a4 data/minecraft/tags/block/mineable/axe.json
-aef20a2830056675e77af914540cd8dcca1b1fb9 data/minecraft/tags/block/mineable/hoe.json
+// 26.4	-999999999-01-01T00:00:00	ZAM's Mod/Tags for minecraft:block
+e365317d8e7ce35f54f6a9adeae894a91b424f6e data/minecraft/tags/block/campfires.json
+acf915cbb89b0ffec991761183a145734a737232 data/minecraft/tags/block/fire.json
+ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_end.json
+ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_nether.json
+ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_overworld.json
+182bc8d44fb08d43a8f6b1c8ab1ccb7ffbaa12e8 data/minecraft/tags/block/leaves.json
+e66916c124eaa8820e611b7dcfe28644aa737368 data/minecraft/tags/block/mineable/axe.json
+d2ff6172fd4266c9677f838ed629fa387b1711c8 data/minecraft/tags/block/mineable/hoe.json
 89a268219feeb114ef23edd2363884981c4d86b2 data/minecraft/tags/block/mineable/pickaxe.json
 31cc6e7ab5897db48b9c6d0f7f02896f90865c5c data/minecraft/tags/block/mineable/shovel.json
+64de5459692e083438570788c87e8f250697c240 data/minecraft/tags/block/prevents_nearby_leaf_decay.json
+cc5cfdb67b464d3dec021adbffd1c3266c929566 data/minecraft/tags/block/replaceable_by_trees.json
 31cc6e7ab5897db48b9c6d0f7f02896f90865c5c data/minecraft/tags/block/sand.json
+ed7bd718833d7109f7d75ab8d369a661fda34e5b data/minecraft/tags/block/saplings.json
+ec30fe74b9819c23be8ca754ebe56945080131fe data/zam/tags/block/copper_fire_blocks.json
+9024636d45ec452f6b1b82efe01d8e7b561ff3f1 data/zam/tags/block/pinecone_producing_soil.json

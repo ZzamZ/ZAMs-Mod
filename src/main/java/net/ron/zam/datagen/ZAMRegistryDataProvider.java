@@ -15,6 +15,7 @@ public class ZAMRegistryDataProvider extends FabricDynamicRegistryProvider {
     @Override
     protected void configure(HolderLookup.Provider provider, Entries entries) {
         entries.addAll(provider.lookupOrThrow(Registries.ENCHANTMENT));
+        entries.addAll(provider.lookupOrThrow(Registries.FEATURE));
         entries.addAll(provider.lookupOrThrow(Registries.JUKEBOX_SONG));
         entries.addAll(provider.lookupOrThrow(Registries.TRIM_PATTERN));
         entries.addAll(provider.lookupOrThrow(Registries.WOLF_VARIANT));

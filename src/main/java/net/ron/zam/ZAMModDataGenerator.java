@@ -25,6 +25,7 @@ public class ZAMModDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
 		registryBuilder.add(Registries.ENCHANTMENT, ZAMEnchantments::bootstrap);
+		registryBuilder.add(Registries.FEATURE, ZAMFeatures::bootstrap);
 		registryBuilder.add(Registries.JUKEBOX_SONG, ZAMJukeboxSongs::bootstrap);
 		registryBuilder.add(Registries.TRIM_PATTERN, ZAMTrimPatterns::bootstrap);
 		registryBuilder.add(Registries.WOLF_VARIANT, ZAMWolfVariants::bootstrap);

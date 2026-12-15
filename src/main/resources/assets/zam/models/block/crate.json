@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "zam:block/crate_bottom",
+    "side": "zam:block/crate_side",
+    "top": "zam:block/crate_bottom"
+  }
+}

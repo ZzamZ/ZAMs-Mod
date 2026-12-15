@@ -4,6 +4,10 @@
   "case.case_reward_epic": {"subtitle": "Reward Received!!!", "category": "player", "sounds": [{"name": "zam:case/case_reward_epic", "volume": 1.0, "pitch": 1.0}]},
   "case.case_reward_legendary": {"subtitle": "GOLD GOLD GOLD!!!", "category": "player", "sounds": [{"name": "zam:case/case_reward_legendary", "volume": 1.0, "pitch": 1.0}]},
   "music_disc_dog": {"sounds": [{"name": "zam:music_disc_dog", "stream": true}]},
+  "block.crate.insert": {"subtitle": "Crate fills", "sounds": [{"name": "minecraft:block.barrel.open", "type": "event", "pitch": 0.85}]},
+  "block.crate.insert_overlay": {"sounds": [{"name": "minecraft:ui.loom.take_result", "type": "event", "pitch": 1.1}]},
+  "block.crate.full": {"subtitle": "Crate Full", "sounds": [{"name": "minecraft:block.wood.hit", "type": "event", "pitch": 0.75, "volume": 0.8}]},
+  "block.crate.full_overlay": {"sounds": [{"name": "minecraft:block.wood.hit", "type": "event", "pitch": 0.8}]},
 
   "castle_crashers.four_brave_champs": {"sounds": [{"name": "zam:castle_crashers/four_brave_champs", "stream": true}]},
   "castle_crashers.flutey": {"sounds": [{"name": "zam:castle_crashers/flutey", "stream": true}]},

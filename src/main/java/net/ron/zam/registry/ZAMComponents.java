@@ -3,6 +3,7 @@ package net.ron.zam.registry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.component.BundleContents;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.common.component.*;
 
@@ -25,13 +26,16 @@ public class ZAMComponents {
             builder -> builder.persistent(PausedComponent.CODEC).networkSynchronized(
                     PausedComponent.STREAM_CODEC).cacheEncoding());
 
-    public static final DataComponentType<PlayingRecordComponent> PLAYING_RECORD = register(
-            "playing_record", builder -> builder.persistent(PlayingRecordComponent.CODEC).networkSynchronized(
+    public static final DataComponentType<PlayingRecordComponent> PLAYING_RECORD = register("playing_record",
+            builder -> builder.persistent(PlayingRecordComponent.CODEC).networkSynchronized(
                     PlayingRecordComponent.STREAM_CODEC).cacheEncoding());
 
     public static final DataComponentType<LoopingComponent> LOOPING = register("looping",
             builder -> builder.persistent(LoopingComponent.CODEC).networkSynchronized(
                     LoopingComponent.STREAM_CODEC).cacheEncoding());
+
+    public static final DataComponentType<BundleContents> CRATE_CONTENTS = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ZAMMod.id("crate_contents"),
+            DataComponentType.<BundleContents>builder().persistent(BundleContents.CODEC).networkSynchronized(BundleContents.STREAM_CODEC).build());
 
     private static <T> DataComponentType<T> register(String name, UnaryOperator<DataComponentType.Builder<T>> configure) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ZAMMod.id(name),

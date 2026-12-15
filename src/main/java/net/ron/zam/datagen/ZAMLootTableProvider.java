@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.ron.zam.registry.ZAMBlocks;
@@ -32,10 +33,15 @@ public class ZAMLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ZAMBlocks.CRIMSON_RECORD_RACK);
         dropSelf(ZAMBlocks.WARPED_RECORD_RACK);
         dropSelf(ZAMBlocks.POPLAR_RECORD_RACK);
+        dropSelf(ZAMBlocks.ELDER_PINE_RECORD_RACK);
 
         dropSelf(ZAMBlocks.MARINERS_FORTUNE);
         dropSelf(ZAMBlocks.SEA_JELLY_BLOCK);
         dropOther(ZAMBlocks.SAND_PATH, Blocks.SAND);
+        dropSelf(ZAMBlocks.FISH_CRATE);
+        dropSelf(ZAMBlocks.CRATE);
+
+        add(ZAMBlocks.PINECONE, createSegmentedBlockDrops(ZAMBlocks.PINECONE));
 
         dropCompletionBanner(ZAMBlocks.CASTLE_CRASHERS_COMPLETION_BANNER);
         dropCompletionBanner(ZAMBlocks.COD_ZOMBIES_COMPLETION_BANNER);

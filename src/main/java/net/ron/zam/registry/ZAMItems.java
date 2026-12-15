@@ -1,5 +1,6 @@
 package net.ron.zam.registry;
 
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -7,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.common.item.*;
 import net.ron.zam.util.cosmetic.CosmeticTarget;
@@ -33,6 +35,9 @@ public class ZAMItems {
     public static final Item FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE = registerItem("frosty_armor_trim_smithing_template", properties -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.UNCOMMON)));
 
     public static final Item SEA_JELLY = registerItem("sea_jelly", properties -> new SeaJellyItem(properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().build())));
+
+    public static final Item ELDER_PINE_SIGN = registerItem("elder_pine_sign", properties -> new StandingAndWallBlockItem(ZAMBlocks.ELDER_PINE_SIGN, ZAMBlocks.ELDER_PINE_WALL_SIGN, Direction.DOWN, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText()));
+    public static final Item ELDER_PINE_HANGING_SIGN = registerItem("elder_pine_hanging_sign", properties -> new HangingSignItem(ZAMBlocks.ELDER_PINE_HANGING_SIGN, ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN, properties.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText()));
 
     public static final Item SWORD_COSMETIC_PATTERN = registerItem("sword_cosmetic_pattern", properties -> new CosmeticPatternItem(CosmeticTarget.SWORD, properties.rarity(Rarity.RARE)));
     public static final Item PICKAXE_COSMETIC_PATTERN = registerItem("pickaxe_cosmetic_pattern", properties -> new CosmeticPatternItem(CosmeticTarget.PICKAXE, properties.rarity(Rarity.RARE)));

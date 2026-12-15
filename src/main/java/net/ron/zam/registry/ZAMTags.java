@@ -37,6 +37,10 @@ public class ZAMTags {
     public static final TagKey<Item> STARDEW_VALLEY_MUSIC_DISCS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ZAMMod.MOD_ID, "stardew_valley_music_discs"));
     public static final TagKey<Item> UNDERTALE_MUSIC_DISCS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ZAMMod.MOD_ID, "undertale_music_discs"));
 
+    public static final TagKey<Block> PINECONE_NOTE_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ZAMMod.MOD_ID, "pinecone_note_blocks"));
+    public static final TagKey<Block> COPPER_FIRE_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ZAMMod.MOD_ID, "copper_fire_blocks"));
+    public static final TagKey<Block> PINECONE_PRODUCING_SOIL = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ZAMMod.MOD_ID, "pinecone_producing_soil"));
+
     private static TagKey<Item> cosmeticTarget(String name) {
         return TagKey.create(Registries.ITEM, ZAMMod.id("cosmetic_targets/" + name));
     }

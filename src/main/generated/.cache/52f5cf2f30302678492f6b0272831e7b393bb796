@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	ZAM's Mod/ZAM Recipes
+// 26.4	-999999999-01-01T00:00:00	ZAM's Mod/ZAM Recipes
 033da8d8469ccac6ac1e3f5ce513c72b23405801 data/zam/advancement/recipes/building_blocks/sea_jelly_block.json
 d7b5e85a25f9523a39684f8960ca4869cf959469 data/zam/advancement/recipes/decorations/black_fairy_lantern.json
 97da7fc2ed6b6de1984b8641bb175d308f784fcf data/zam/advancement/recipes/decorations/blue_fairy_lantern.json
@@ -32,6 +32,7 @@ bd0dfb6cc145777199582bb864ea688c4d5bfadf data/zam/advancement/recipes/misc/crims
 9dfb5c8a4f8c769de727b5444f61e95e41ea16cc data/zam/advancement/recipes/misc/dragon_ball_case.json
 c29edfa437b7e90d720e7394303a2e43c64659bf data/zam/advancement/recipes/misc/dweller_armor_trim_smithing_template.json
 72b5c6abdfcbf8411fe7f61adbff86f0891b4241 data/zam/advancement/recipes/misc/dweller_smithing_trim.json
+bd038d336fc7c177fed9e45f808dee61057ab7fd data/zam/advancement/recipes/misc/elder_pine_record_rack.json
 10af46b7d671f3877460bed171b25f20c9f5f357 data/zam/advancement/recipes/misc/entertainment_case.json
 b656a7bd0784870e94c0b04f8895e9644525e128 data/zam/advancement/recipes/misc/frosty_armor_trim_smithing_template.json
 14671aabe45551340adc335274e74b7b8ba17d91 data/zam/advancement/recipes/misc/frosty_smithing_trim.json
@@ -71,6 +72,7 @@ b2cd0effc76c1c82c77455f2c8269389047a1f38 data/zam/recipe/cyan_fairy_lantern.json
 42c7ef79c05287b11b8245c8585282bf7762d856 data/zam/recipe/dragon_ball_case.json
 14e5de4d9a825cbcc27407d94ed286cdfbcd077f data/zam/recipe/dweller_armor_trim_smithing_template.json
 4e8b3b371cc10de350fa4a802ac48b8788c3ccbf data/zam/recipe/dweller_smithing_trim.json
+586af148537f103b4f13ea59f1042c89c40f3753 data/zam/recipe/elder_pine_record_rack.json
 2413032c2cd76d68ec49028012c786d85dbf7e48 data/zam/recipe/entertainment_case.json
 d691b0d2ead0a3c9d36d87364f869d02b949d9ba data/zam/recipe/frosty_armor_trim_smithing_template.json
 8fe8d0dd36f051db956a5873153f4cf7dba3edeb data/zam/recipe/frosty_smithing_trim.json

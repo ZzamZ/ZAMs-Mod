@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "zam:block/dream_catcher_bottom"
+    },
+    "half=upper": {
+      "model": "zam:block/dream_catcher_top"
+    }
+  }
+}
