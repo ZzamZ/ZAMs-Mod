@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/fishy_business",
+  "display": {
+    "icon": {
+      "id": "zam:crate"
+    },
+    "title": {
+      "translate": "advancements.zam.husbandry.crate_catch.title"
+    },
+    "description": {
+      "translate": "advancements.zam.husbandry.crate_catch.description"
+    }
+  },
+  "criteria": {
+    "catch_crate": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": "zam:crate"
+        }
+      }
+    }
+  }
+}

@@ -200,6 +200,9 @@ public class ZAMRecipeProvider extends FabricRecipeProvider {
                         .group("wooden_shelf")
                         .unlockedBy("has_stripped_log", has(ZAMBlocks.STRIPPED_ELDER_PINE_LOG)).save(output);
 
+                woodenBoat(ZAMItems.ELDER_PINE_BOAT, ZAMBlocks.ELDER_PINE_PLANKS);
+                chestBoat(ZAMItems.ELDER_PINE_CHEST_BOAT, ZAMItems.ELDER_PINE_BOAT);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ZAMBlocks.PINECONE_BLOCK)
                         .pattern("PPP").pattern("PPP").pattern("PPP")
                         .define('P', ZAMBlocks.PINECONE)

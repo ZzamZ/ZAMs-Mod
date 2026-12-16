@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:husbandry/obtain_sniffer_egg",
+  "display": {
+    "icon": {
+      "id": "zam:elder_pine_sapling"
+    },
+    "title": {
+      "translate": "advancements.zam.husbandry.a_link_to_the_past.title"
+    },
+    "description": {
+      "translate": "advancements.zam.husbandry.a_link_to_the_past.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "zam:elder_pine_sapling"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain_sapling"
+    ]
+  ]
+}

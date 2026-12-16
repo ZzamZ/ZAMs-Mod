@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:husbandry/fishy_business",
+  "parent": "zam:husbandry/crate_catch",
   "display": {
     "icon": {
       "id": "zam:mariners_fortune"

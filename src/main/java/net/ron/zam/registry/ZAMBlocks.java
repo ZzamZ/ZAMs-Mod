@@ -2,6 +2,7 @@ package net.ron.zam.registry;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -11,6 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.ron.zam.ZAMMod;
 import net.ron.zam.common.block.*;
 import net.ron.zam.common.block.banner.CompletionBannerBlock;
@@ -65,29 +68,30 @@ public final class ZAMBlocks {
     public static final Block COPPER_CAMPFIRE = registerBlock("copper_campfire", properties -> new CopperCampfireBlock(properties.mapColor(MapColor.COLOR_BROWN).strength(2.0F).lightLevel(state -> state.getValue(CampfireBlock.LIT) ? 13 : 0).noOcclusion().sound(BlockSoundSets.WOOD)));
     public static final Block COPPER_FIRE = registerBlockWithoutBlockItem("copper_fire", properties -> new CopperFireBlock(properties.mapColor(MapColor.EMERALD).noCollision().instabreak().lightLevel(state -> 13).sound(BlockSoundSets.FIRE)));
 
-    public static final Block ELDER_PINE_PLANKS = registerBlock("elder_pine_planks", properties -> new Block(elderPineProperties(properties)));
-    public static final Block ELDER_PINE_LOG = registerBlock("elder_pine_log", properties -> new RotatedPillarBlock(elderPineProperties(properties)));
-    public static final Block ELDER_PINE_WOOD = registerBlock("elder_pine_wood", properties -> new RotatedPillarBlock(elderPineProperties(properties)));
-    public static final Block STRIPPED_ELDER_PINE_LOG = registerBlock("stripped_elder_pine_log", properties -> new RotatedPillarBlock(elderPineProperties(properties)));
-    public static final Block STRIPPED_ELDER_PINE_WOOD = registerBlock("stripped_elder_pine_wood", properties -> new RotatedPillarBlock(elderPineProperties(properties)));
-    public static final Block ELDER_PINE_LEAVES = registerBlock("elder_pine_leaves", properties -> new ElderPineLeavesBlock(0.01F, ZAMParticleTypes.ELDER_PINE_LEAVES, properties.mapColor(MapColor.COLOR_RED).strength(0.2F).randomTicks().sound(BlockSoundSets.CHERRY_LEAVES).noOcclusion().ignitedByLava().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).isViewBlocking((state, level, pos, direction) -> false).isRedstoneConductor(Blocks::never).pushReaction(PushReaction.POPPED)));    public static final Block ELDER_PINE_SAPLING = registerBlock("elder_pine_sapling", properties -> new SaplingBlock(ZAMTreeGrowers.ELDER_PINE, properties.mapColor(MapColor.COLOR_RED).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_SAPLING).pushReaction(PushReaction.POPPED)));
+    public static final Block ELDER_PINE_PLANKS = registerBlock("elder_pine_planks", properties -> new Block(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_LOG = registerBlock("elder_pine_log", properties -> new RotatedPillarBlock(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_WOOD = registerBlock("elder_pine_wood", properties -> new RotatedPillarBlock(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block STRIPPED_ELDER_PINE_LOG = registerBlock("stripped_elder_pine_log", properties -> new RotatedPillarBlock(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block STRIPPED_ELDER_PINE_WOOD = registerBlock("stripped_elder_pine_wood", properties -> new RotatedPillarBlock(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_LEAVES = registerBlock("elder_pine_leaves", properties -> new ElderPineLeavesBlock(0.01F, ZAMParticleTypes.ELDER_PINE_LEAVES, properties.mapColor(MapColor.COLOR_RED).strength(0.2F).randomTicks().sound(BlockSoundSets.CHERRY_LEAVES).noOcclusion().ignitedByLava().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).isViewBlocking((state, level, pos, direction) -> false).isRedstoneConductor(Blocks::never).pushReaction(PushReaction.POPPED)), ZAMBlocks::compostableBlockItem);
+    public static final Block ELDER_PINE_SAPLING = registerBlock("elder_pine_sapling", properties -> new SaplingBlock(ZAMTreeGrowers.ELDER_PINE, properties.mapColor(MapColor.COLOR_RED).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_SAPLING).pushReaction(PushReaction.POPPED)), ZAMBlocks::compostableFuelBlockItem);
     public static final Block POTTED_ELDER_PINE_SAPLING = registerBlockWithoutBlockItem("potted_elder_pine_sapling", properties -> new FlowerPotBlock(ELDER_PINE_SAPLING, properties.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)));
-    public static final Block ELDER_PINE_STAIRS = registerBlock("elder_pine_stairs", properties -> new StairBlock(ELDER_PINE_PLANKS.defaultBlockState(), elderPineProperties(properties)));
-    public static final Block ELDER_PINE_SLAB = registerBlock("elder_pine_slab", properties -> new SlabBlock(elderPineProperties(properties)));
-    public static final Block ELDER_PINE_FENCE = registerBlock("elder_pine_fence", properties -> new FenceBlock(elderPineProperties(properties)));
-    public static final Block ELDER_PINE_FENCE_GATE = registerBlock("elder_pine_fence_gate", properties -> new FenceGateBlock(ELDER_PINE_WOOD_TYPE, elderPineProperties(properties).forceSolidOn()));
-    public static final Block ELDER_PINE_BUTTON = registerBlock("elder_pine_button", properties -> new ButtonBlock(ELDER_PINE_BLOCK_SET, 30, properties.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
-    public static final Block ELDER_PINE_PRESSURE_PLATE = registerBlock("elder_pine_pressure_plate", properties -> new PressurePlateBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.POPPED)));
-    public static final Block ELDER_PINE_DOOR = registerBlock("elder_pine_door", properties -> new ElderPineDoorBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED)));
-    public static final Block ELDER_PINE_TRAPDOOR = registerBlock("elder_pine_trapdoor", properties -> new TrapDoorBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().isValidSpawn(Blocks::never)));
+    public static final Block ELDER_PINE_STAIRS = registerBlock("elder_pine_stairs", properties -> new StairBlock(ELDER_PINE_PLANKS.defaultBlockState(), elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_SLAB = registerBlock("elder_pine_slab", properties -> new SlabBlock(elderPineProperties(properties)), ZAMBlocks::woodenSlabItem);
+    public static final Block ELDER_PINE_FENCE = registerBlock("elder_pine_fence", properties -> new FenceBlock(elderPineProperties(properties)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_FENCE_GATE = registerBlock("elder_pine_fence_gate", properties -> new FenceGateBlock(ELDER_PINE_WOOD_TYPE, elderPineProperties(properties).forceSolidOn()), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_BUTTON = registerBlock("elder_pine_button", properties -> new ButtonBlock(ELDER_PINE_BLOCK_SET, 30, properties.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)), ZAMBlocks::smallWoodenBlockItem);
+    public static final Block ELDER_PINE_PRESSURE_PLATE = registerBlock("elder_pine_pressure_plate", properties -> new PressurePlateBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.POPPED)), ZAMBlocks::woodenBlockItem);
+    public static final Block ELDER_PINE_DOOR = registerBlock("elder_pine_door", properties -> new ElderPineDoorBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED)), ZAMBlocks::largeWoodenBlockItem);
+    public static final Block ELDER_PINE_TRAPDOOR = registerBlock("elder_pine_trapdoor", properties -> new TrapDoorBlock(ELDER_PINE_BLOCK_SET, properties.mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().isValidSpawn(Blocks::never)), ZAMBlocks::woodenBlockItem);
     public static final Block ELDER_PINE_SIGN = registerBlockWithoutBlockItem("elder_pine_sign", properties -> new StandingSignBlock(ELDER_PINE_WOOD_TYPE, elderPineSignProperties(properties)));
     public static final Block ELDER_PINE_WALL_SIGN = registerBlockWithoutBlockItem("elder_pine_wall_sign", properties -> new WallSignBlock(ELDER_PINE_WOOD_TYPE, elderPineSignProperties(properties).overrideLootTable(ELDER_PINE_SIGN.getLootTable())));
     public static final Block ELDER_PINE_HANGING_SIGN = registerBlockWithoutBlockItem("elder_pine_hanging_sign", properties -> new CeilingHangingSignBlock(ELDER_PINE_WOOD_TYPE, elderPineSignProperties(properties)));
     public static final Block ELDER_PINE_WALL_HANGING_SIGN = registerBlockWithoutBlockItem("elder_pine_wall_hanging_sign", properties -> new WallHangingSignBlock(ELDER_PINE_WOOD_TYPE, elderPineSignProperties(properties).overrideLootTable(ELDER_PINE_HANGING_SIGN.getLootTable())));
-    public static final Block ELDER_PINE_SHELF = registerBlock("elder_pine_shelf", properties -> new ShelfBlock(elderPineProperties(properties).sound(BlockSoundSets.SHELF)));
+    public static final Block ELDER_PINE_SHELF = registerBlock("elder_pine_shelf", properties -> new ShelfBlock(elderPineProperties(properties).sound(BlockSoundSets.SHELF)), ZAMBlocks::woodenBlockItem);
 
     // Pinecone Blocks
-    public static final Block PINECONE = registerBlock("pinecone", properties -> new Pinecone(properties.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(ZAMSoundTypes.PINECONE).pushReaction(PushReaction.POPPED)));
+    public static final Block PINECONE = registerBlock("pinecone", properties -> new Pinecone(properties.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(BlockSoundSets.LEAF_LITTER).pushReaction(PushReaction.POPPED)));
     public static final Block PINECONE_BLOCK = registerBlock("pinecone_block", properties -> new PineconeBlock(properties.mapColor(MapColor.COLOR_BROWN).strength(2F, 3F).sound(ZAMSoundTypes.PINECONE)));
     public static final Block CARVED_PINECONE_BLOCK = registerBlock("carved_pinecone_block", properties -> new CarvedPineconeBlock(properties.mapColor(MapColor.COLOR_BROWN).strength(2F, 3F).sound(ZAMSoundTypes.PINECONE).randomTicks()));
     public static final Block WILL_O_LANTERN = registerBlock("will_o_lantern", properties -> new WillOLanternBlock(properties.mapColor(MapColor.COLOR_BROWN).strength(2F, 3F).sound(ZAMSoundTypes.PINECONE).lightLevel(state -> 10)));
@@ -131,7 +135,8 @@ public final class ZAMBlocks {
     }
 
     private static Block recordRack(String name, ResourceKey<BlockSoundSet> sound) {
-        return registerBlock(name, properties -> new RecordRackBlock(properties.strength(1.0F).sound(sound)));
+        return registerBlock(name, properties -> new RecordRackBlock(properties.strength(1.0F).sound(sound)),
+                (block, properties) -> new BlockItem(block, sound.equals(BlockSoundSets.NETHER_WOOD) ? properties : properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)));
     }
 
     private static FairyLanternBlock fairyLantern(String name, MapColor color) {
@@ -184,11 +189,34 @@ public final class ZAMBlocks {
         return properties.mapColor(color).strength(2.0F, 3.0F).sound(ZAMSoundTypes.PINECONE);
     }
 
+    private static BlockItem woodenBlockItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+    }
+
+    private static BlockItem woodenSlabItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
+    }
+
+    private static BlockItem smallWoodenBlockItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL));
+    }
+
+    private static BlockItem largeWoodenBlockItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
+    }
+
+    private static BlockItem compostableBlockItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.component(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+    }
+
+    private static BlockItem compostableFuelBlockItem(Block block, Item.Properties properties) {
+        return new BlockItem(block, properties.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS).component(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+    }
+
     private static <T extends Block> T registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, T> factory) {
         var id = ZAMMod.id(name);
         var key = ResourceKey.create(Registries.BLOCK, id);
-        return Registry.register(BuiltInRegistries.BLOCK, id,
-                factory.apply(BlockBehaviour.Properties.of().setId(key)));
+        return Registry.register(BuiltInRegistries.BLOCK, id, factory.apply(BlockBehaviour.Properties.of().setId(key)));
     }
 
     private static <T extends Block> T registerBlock(String name, Function<BlockBehaviour.Properties, T> factory) {

@@ -18,8 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class DoubleCatchFishingHookMixin {
     @WrapOperation(method = "retrieve", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/storage/loot/LootTable;"
                             + "getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;)"
-                            + "Lit/unimi/dsi/fastutil/objects/ObjectArrayList;")
-    )
+                            + "Lit/unimi/dsi/fastutil/objects/ObjectArrayList;"))
     private ObjectArrayList<ItemStack> zam$doubleCatch(LootTable table, LootParams params, Operation<ObjectArrayList<ItemStack>> original, ItemStack rod) {
         ObjectArrayList<ItemStack> loot = original.call(table, params);
         FishingHook hook = (FishingHook) (Object) this;

@@ -43,16 +43,18 @@ public class ElderPineLeavesBlock extends UntintedParticleLeavesBlock implements
         super.randomTick(state, level, pos, random);
 
         BlockState currentState = level.getBlockState(pos);
-
         if (!currentState.is(this)) return;
 
-        if (currentState.getValue(PRODUCING) && random.nextFloat() < PINECONE_CHANCE && canProducePinecone(level, pos, currentState)) {
+        if (random.nextFloat() < PINECONE_CHANCE && canProducePinecone(level, pos, currentState)) {
             releasePinecone(level, pos);
         }
     }
 
     private boolean canProducePinecone(LevelReader level, BlockPos pos, BlockState state) {
-        return !state.getValue(PERSISTENT) && state.getValue(DISTANCE) < 7 && Pinecone.canRelease(level, pos.below());
+        return state.getValue(PRODUCING)
+                && !state.getValue(PERSISTENT)
+                && state.getValue(DISTANCE) < 7
+                && Pinecone.canRelease(level, pos.below());
     }
 
     private void releasePinecone(ServerLevel level, BlockPos pos) {

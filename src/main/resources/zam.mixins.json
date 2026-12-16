@@ -25,6 +25,7 @@
     "requireAnnotations": true
   },
   "client": [
-    "BundleMouseActionsMixin"
+    "BundleMouseActionsMixin",
+    "FallingBlockRendererMixin"
   ]
 }

@@ -165,10 +165,6 @@ public final class ZAMCreativeModeTab {
             }
         });
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output -> {
-            output.insertAfter(Items.TROPICAL_FISH, ZAMItems.SEA_JELLY);
-        });
-
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.insertAfter(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE, ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE);
             output.insertAfter(Items.RESIN_CLUMP, ZAMItems.SEA_JELLY);

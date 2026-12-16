@@ -1,5 +1,7 @@
 // 26.4	-999999999-01-01T00:00:00	ZAM's Mod/Tags for minecraft:item
 7a7219d5d82d369fc8c0165a3103d69a6f58d26a data/c/tags/item/music_discs.json
+9b8f98ac3e7c1fe65b0100323c2cbbb0653ba0ba data/minecraft/tags/item/boats.json
+e5a4723ebe752e928cf059135841aab190b7cf84 data/minecraft/tags/item/chest_boats.json
 cdb9c40733890e7c96fe9c67da7d3d1c72fac6ef data/minecraft/tags/item/completes_find_tree_tutorial.json
 d9ed451678a84d6a11793a4e28cc130827f093bd data/minecraft/tags/item/fence_gates.json
 34bdb7aec7708f95a7c6033f6a8647e435218e49 data/minecraft/tags/item/hanging_signs.json

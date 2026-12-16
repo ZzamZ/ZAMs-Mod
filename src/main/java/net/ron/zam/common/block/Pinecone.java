@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.ron.zam.registry.ZAMBlocks;
 
 public class Pinecone extends LeafLitterBlock implements Fallable {
-
     public Pinecone(Properties properties) {
         super(properties);
     }
@@ -24,20 +23,6 @@ public class Pinecone extends LeafLitterBlock implements Fallable {
         FallingBlockEntity entity = FallingBlockEntity.fall(level, pos, state);
         entity.dropItem = false;
         entity.disableDrop();
-    }
-
-    @Override
-    public void onBrokenAfterFall(Level level, BlockPos pos, FallingBlockEntity entity) {
-        if (level.isClientSide()) return;
-        if (tryAccumulate(level, pos)) return;
-        if (tryAccumulate(level, pos.below())) return;
-
-        BlockPos target = level.isEmptyBlock(pos) ? pos : pos.above();
-        BlockState state = entity.getBlockState();
-
-        if (level.isEmptyBlock(target) && state.canSurvive(level, target)) {
-            level.setBlockAndUpdate(target, state);
-        }
     }
 
     public static boolean canRelease(LevelReader level, BlockPos pos) {
@@ -55,6 +40,20 @@ public class Pinecone extends LeafLitterBlock implements Fallable {
         }
 
         return false;
+    }
+
+    @Override
+    public void onBrokenAfterFall(Level level, BlockPos pos, FallingBlockEntity entity) {
+        if (level.isClientSide()) return;
+        if (tryAccumulate(level, pos)) return;
+        if (tryAccumulate(level, pos.below())) return;
+
+        BlockPos target = level.isEmptyBlock(pos) ? pos : pos.above();
+        BlockState state = entity.getBlockState();
+
+        if (level.isEmptyBlock(target) && state.canSurvive(level, target)) {
+            level.setBlockAndUpdate(target, state);
+        }
     }
 
     private boolean tryAccumulate(Level level, BlockPos pos) {

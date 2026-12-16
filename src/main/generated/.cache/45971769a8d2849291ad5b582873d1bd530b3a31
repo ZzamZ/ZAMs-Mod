@@ -8,9 +8,10 @@ bd349dbe18bd5450450f41abae2bb2dc355c9d1f data/minecraft/tags/block/flower_pots.j
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_end.json
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_nether.json
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_overworld.json
+28e20b7071e6979ab032b19dbcaf2748ab9a72e6 data/minecraft/tags/block/inside_step_sound_blocks.json
 182bc8d44fb08d43a8f6b1c8ab1ccb7ffbaa12e8 data/minecraft/tags/block/leaves.json
 47a10dbd10d0786ccc8a6987a45e4d0a4edc13a5 data/minecraft/tags/block/logs.json
-3db173882e26686ba5b8ed421e6d8c67af2c576a data/minecraft/tags/block/mineable/axe.json
+c383ee4c005263da85dbb36498cea4d173be810c data/minecraft/tags/block/mineable/axe.json
 d2ff6172fd4266c9677f838ed629fa387b1711c8 data/minecraft/tags/block/mineable/hoe.json
 89a268219feeb114ef23edd2363884981c4d86b2 data/minecraft/tags/block/mineable/pickaxe.json
 31cc6e7ab5897db48b9c6d0f7f02896f90865c5c data/minecraft/tags/block/mineable/shovel.json
@@ -26,6 +27,7 @@ aa2cc85b13ee4e810ba88bbb2b783c426f95cb2f data/minecraft/tags/block/slabs.json
 71a2e3144bbe4067767f1f562d38aff762f5e1c6 data/minecraft/tags/block/standing_signs.json
 3465a104d5f07bf0c39ee130a08df0cf0234b7bf data/minecraft/tags/block/wall_hanging_signs.json
 219085707dce7633165729c5eda10c4ddad3b979 data/minecraft/tags/block/wall_signs.json
+28e20b7071e6979ab032b19dbcaf2748ab9a72e6 data/minecraft/tags/block/washed_away_by_fluids.json
 b031682d27cabfc95782f9baa253bb9c15452413 data/minecraft/tags/block/wooden_buttons.json
 edf94132d398317872aa2751bf7a8e0dc6841cd8 data/minecraft/tags/block/wooden_doors.json
 de570dde4e80857da3950bdfeca624f705f42a51 data/minecraft/tags/block/wooden_fences.json

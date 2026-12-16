@@ -64,6 +64,8 @@ public class ZAMItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         addItems(ItemTags.LEAVES, ZAMBlocks.ELDER_PINE_LEAVES);
         addItems(ItemTags.SAPLINGS, ZAMBlocks.ELDER_PINE_SAPLING);
         addItems(ItemTags.COMPLETES_FIND_TREE_TUTORIAL, ZAMBlocks.ELDER_PINE_LOG);
+        addItems(ItemTags.BOATS, ZAMItems.ELDER_PINE_BOAT);
+        addItems(ItemTags.CHEST_BOATS, ZAMItems.ELDER_PINE_CHEST_BOAT);
 
         addItems(ZAMTags.PINECONE_SHINGLES, ZAMBlocks.PINECONE_SHINGLES);
         addItems(ZAMTags.PINECONE_SHINGLE_STAIRS, ZAMBlocks.PINECONE_SHINGLE_STAIRS);

@@ -39,6 +39,7 @@ public class ZAMMod implements ModInitializer {
 		ZAMFoliagePlacerTypes.registerFoliagePlacerTypes();
 		ZAMParticleTypes.registerParticleTypes();
 		ZAMLoot.registerLoot();
+		ZAMBlockInteractions.register();
 
 		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, ZAMMod.id("random_item_from_tag"), RandomItemFromTag.CODEC);
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> ZAMCaseCommands.register(dispatcher));

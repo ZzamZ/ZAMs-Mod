@@ -72,6 +72,9 @@ public class ZAMBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         addBlocks(BlockTags.INFINIBURN_NETHER, Blocks.RAW_COPPER_BLOCK);
         addBlocks(BlockTags.INFINIBURN_END, Blocks.RAW_COPPER_BLOCK);
 
+        addBlocks(BlockTags.INSIDE_STEP_SOUND_BLOCKS, ZAMBlocks.PINECONE);
+        addBlocks(BlockTags.WASHED_AWAY_BY_FLUIDS, ZAMBlocks.PINECONE);
+
         Blocks.COPPER_BLOCK.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
         Blocks.CHISELED_COPPER.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
         Blocks.COPPER_GRATE.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
