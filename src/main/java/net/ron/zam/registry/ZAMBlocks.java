@@ -90,6 +90,9 @@ public final class ZAMBlocks {
     public static final Block ELDER_PINE_WALL_HANGING_SIGN = registerBlockWithoutBlockItem("elder_pine_wall_hanging_sign", properties -> new WallHangingSignBlock(ELDER_PINE_WOOD_TYPE, elderPineSignProperties(properties).overrideLootTable(ELDER_PINE_HANGING_SIGN.getLootTable())));
     public static final Block ELDER_PINE_SHELF = registerBlock("elder_pine_shelf", properties -> new ShelfBlock(elderPineProperties(properties).sound(BlockSoundSets.SHELF)), ZAMBlocks::woodenBlockItem);
 
+    public static final Block DWARF_ELDER_PINE = registerBlock("dwarf_elder_pine", properties -> new DwarfElderPineBlock(properties.mapColor(MapColor.COLOR_GREEN).noCollision().instabreak().noOcclusion().sound(BlockSoundSets.AZALEA).lightLevel(DwarfElderPineBlock::getLightLevel).pushReaction(PushReaction.POPPED)), (block, properties) -> new BlockItem(block, properties.component(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))));
+    public static final Block POTTED_DWARF_ELDER_PINE = registerBlockWithoutBlockItem("potted_dwarf_elder_pine", properties -> new FlowerPotBlock(DWARF_ELDER_PINE, properties.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)));
+
     // Pinecone Blocks
     public static final Block PINECONE = registerBlock("pinecone", properties -> new Pinecone(properties.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(BlockSoundSets.LEAF_LITTER).pushReaction(PushReaction.POPPED)));
     public static final Block PINECONE_BLOCK = registerBlock("pinecone_block", properties -> new PineconeBlock(properties.mapColor(MapColor.COLOR_BROWN).strength(2F, 3F).sound(ZAMSoundTypes.PINECONE)));

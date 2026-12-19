@@ -218,7 +218,7 @@
   "item.zam.entertainment_ahoy_hat": "Ahoy Hat",
   "item.zam.entertainment_adaption_wheel": "Adaption Wheel",
   "item.zam.entertainment_gravity_falls": "Collection Disc",
-  "jukebox_song.zam.entertainment_gravity_falls": " Brad Breeck - Gravity Falls Main Title Theme",
+  "jukebox_song.zam.entertainment_gravity_falls": "Brad Breeck - Gravity Falls Main Title Theme",
   "item.zam.entertainment_cars": "Collection Disc",
   "jukebox_song.zam.entertainment_cars": "Rascal Flatts - Life is a Highway",
   "item.zam.entertainment_incredibles": "Collection Disc",
@@ -654,6 +654,8 @@
   "block.zam.elder_pine_leaves": "Elder Pine Leaves",
   "block.zam.elder_pine_sapling": "Elder Pine Sapling",
   "block.zam.potted_elder_pine_sapling": "Potted Elder Pine Sapling",
+  "block.zam.dwarf_elder_pine": "Dwarf Elder Pine",
+  "block.zam.potted_dwarf_elder_pine": "Potted Dwarf Elder Pine",
   "block.zam.elder_pine_stairs": "Elder Pine Stairs",
   "block.zam.elder_pine_slab": "Elder Pine Slab",
   "block.zam.elder_pine_fence": "Elder Pine Fence",
@@ -750,6 +752,9 @@
   "trim_pattern.zam.crest": "Crest Armor Trim",
   "trim_pattern.zam.dweller": "Dweller Armor Trim",
   "trim_pattern.zam.frosty": "Frosty Armor Trim",
+
+  "painting.zam.high_roller.title": "High Roller",
+  "painting.zam.high_roller.author": "PorotoMZ",
 
   "commands.zam.case.unknown_item": "Item is not a reward in this case: %s",
   "commands.zam.case.players": "%s players",

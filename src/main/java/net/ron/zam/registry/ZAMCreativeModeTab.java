@@ -41,17 +41,16 @@ public final class ZAMCreativeModeTab {
                 add(items, recordRacks());
 
                 add(items, elderPineBuildingBlocks());
-                add(items,
-                        ZAMBlocks.ELDER_PINE_SHELF,
+                add(items, ZAMBlocks.ELDER_PINE_SHELF,
                         ZAMItems.ELDER_PINE_SIGN,
                         ZAMItems.ELDER_PINE_HANGING_SIGN,
                         ZAMItems.ELDER_PINE_BOAT,
                         ZAMItems.ELDER_PINE_CHEST_BOAT,
                         ZAMBlocks.ELDER_PINE_LEAVES,
-                        ZAMBlocks.ELDER_PINE_SAPLING);
+                        ZAMBlocks.ELDER_PINE_SAPLING,
+                        ZAMBlocks.DWARF_ELDER_PINE);
 
-                add(items,
-                        ZAMBlocks.PINECONE,
+                add(items, ZAMBlocks.PINECONE,
                         ZAMBlocks.PINECONE_BLOCK,
                         ZAMBlocks.CARVED_PINECONE_BLOCK,
                         ZAMBlocks.WILL_O_LANTERN,
@@ -65,16 +64,14 @@ public final class ZAMCreativeModeTab {
                 add(items, fairyLanterns());
                 add(items, ZAMBlocks.COPPER_CAMPFIRE);
 
-                add(items,
-                        ZAMBlocks.MARINERS_FORTUNE,
+                add(items, ZAMBlocks.MARINERS_FORTUNE,
                         ZAMBlocks.CRATE,
                         ZAMBlocks.FISH_CRATE,
                         ZAMItems.SEA_JELLY,
                         ZAMBlocks.SEA_JELLY_BLOCK,
                         ZAMBlocks.SAND_PATH);
 
-                add(items,
-                        ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE,
+                add(items, ZAMItems.CREST_ARMOR_TRIM_SMITHING_TEMPLATE,
                         ZAMItems.DWELLER_ARMOR_TRIM_SMITHING_TEMPLATE,
                         ZAMItems.FROSTY_ARMOR_TRIM_SMITHING_TEMPLATE);
 
@@ -104,7 +101,7 @@ public final class ZAMCreativeModeTab {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
             output.insertAfter(Blocks.POPLAR_LOG, ZAMBlocks.ELDER_PINE_LOG);
             output.insertAfter(Blocks.YELLOW_POPLAR_LEAVES, ZAMBlocks.ELDER_PINE_LEAVES);
-            output.insertAfter(Blocks.POPLAR_SAPLING, ZAMBlocks.ELDER_PINE_SAPLING);
+            output.insertAfter(Blocks.POPLAR_SAPLING, ZAMBlocks.ELDER_PINE_SAPLING, ZAMBlocks.DWARF_ELDER_PINE);
             output.insertAfter(Blocks.LEAF_LITTER, ZAMBlocks.PINECONE);
             output.insertAfter(Blocks.MELON, ZAMBlocks.PINECONE_BLOCK, ZAMBlocks.CARVED_PINECONE_BLOCK, ZAMBlocks.WILL_O_LANTERN);
             output.insertAfter(Blocks.DEAD_HORN_CORAL_FAN, ZAMBlocks.SEA_JELLY_BLOCK);

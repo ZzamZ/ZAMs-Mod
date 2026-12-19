@@ -18,6 +18,7 @@ public class ZAMModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ZAMRecipeProvider::new);
 		pack.addProvider(ZAMItemTagProvider::new);
 		pack.addProvider(ZAMBlockTagProvider::new);
+		pack.addProvider(ZAMPaintingTagProvider::new);
 		pack.addProvider(ZAMVillagerTradeTagsProvider::new);
 		pack.addProvider(ZAMLootTableProvider::new);
 	}
@@ -27,6 +28,7 @@ public class ZAMModDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.ENCHANTMENT, ZAMEnchantments::bootstrap);
 		registryBuilder.add(Registries.FEATURE, ZAMFeatures::bootstrap);
 		registryBuilder.add(Registries.JUKEBOX_SONG, ZAMJukeboxSongs::bootstrap);
+		registryBuilder.add(Registries.PAINTING_VARIANT, ZAMPaintings::bootstrap);
 		registryBuilder.add(Registries.TRIM_PATTERN, ZAMTrimPatterns::bootstrap);
 		registryBuilder.add(Registries.WOLF_VARIANT, ZAMWolfVariants::bootstrap);
 		registryBuilder.add(Registries.VILLAGER_TRADE, ZAMVillagerTrades::bootstrap);

@@ -4,7 +4,7 @@ e365317d8e7ce35f54f6a9adeae894a91b424f6e data/minecraft/tags/block/campfires.jso
 cdb9c40733890e7c96fe9c67da7d3d1c72fac6ef data/minecraft/tags/block/completes_find_tree_tutorial.json
 d9ed451678a84d6a11793a4e28cc130827f093bd data/minecraft/tags/block/fence_gates.json
 acf915cbb89b0ffec991761183a145734a737232 data/minecraft/tags/block/fire.json
-bd349dbe18bd5450450f41abae2bb2dc355c9d1f data/minecraft/tags/block/flower_pots.json
+2c545e220bba7ee873794b661a2b323e77e52cc8 data/minecraft/tags/block/flower_pots.json
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_end.json
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_nether.json
 ee46d8b3aa460deef043d1835ab8a409f268c69d data/minecraft/tags/block/infiniburn_overworld.json
@@ -27,7 +27,7 @@ aa2cc85b13ee4e810ba88bbb2b783c426f95cb2f data/minecraft/tags/block/slabs.json
 71a2e3144bbe4067767f1f562d38aff762f5e1c6 data/minecraft/tags/block/standing_signs.json
 3465a104d5f07bf0c39ee130a08df0cf0234b7bf data/minecraft/tags/block/wall_hanging_signs.json
 219085707dce7633165729c5eda10c4ddad3b979 data/minecraft/tags/block/wall_signs.json
-28e20b7071e6979ab032b19dbcaf2748ab9a72e6 data/minecraft/tags/block/washed_away_by_fluids.json
+2bc1a082c9ced563b1d7e8e60ef3d5e635092e4b data/minecraft/tags/block/washed_away_by_fluids.json
 b031682d27cabfc95782f9baa253bb9c15452413 data/minecraft/tags/block/wooden_buttons.json
 edf94132d398317872aa2751bf7a8e0dc6841cd8 data/minecraft/tags/block/wooden_doors.json
 de570dde4e80857da3950bdfeca624f705f42a51 data/minecraft/tags/block/wooden_fences.json

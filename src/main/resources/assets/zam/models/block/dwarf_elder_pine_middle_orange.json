@@ -1,0 +1,6 @@
+{
+  "parent": "zam:block/template_dwarf_elder_pine_middle",
+  "textures": {
+    "plant": "zam:block/dwarf_elder_pine_middle_orange"
+  }
+}

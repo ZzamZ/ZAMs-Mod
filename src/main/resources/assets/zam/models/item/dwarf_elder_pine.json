@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "zam:block/dwarf_elder_pine_single"
+  }
+}

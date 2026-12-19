@@ -112,7 +112,8 @@ public final class ZAMLoot {
             }
 
             if (BuiltInLootTables.SNIFFER_DIGGING.equals(key)) {
-                table.modifyPools(pool -> pool.add(LootItem.lootTableItem(ZAMBlocks.ELDER_PINE_SAPLING)));
+                table.modifyPools(pool -> pool.add(
+                        LootItem.lootTableItem(ZAMBlocks.ELDER_PINE_SAPLING)));
             }
         });
     }

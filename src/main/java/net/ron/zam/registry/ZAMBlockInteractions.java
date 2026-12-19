@@ -21,5 +21,6 @@ public final class ZAMBlockInteractions {
         flammable.add(ZAMBlocks.ELDER_PINE_FENCE, 5, 20);
         flammable.add(ZAMBlocks.ELDER_PINE_FENCE_GATE, 5, 20);
         flammable.add(ZAMBlocks.ELDER_PINE_LEAVES, 30, 60);
+        flammable.add(ZAMBlocks.DWARF_ELDER_PINE, 60, 100);
     }
 }

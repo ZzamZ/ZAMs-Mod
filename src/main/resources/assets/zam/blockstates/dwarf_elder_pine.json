@@ -1,0 +1,625 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "single",
+        "lantern": "none"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "white"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_white"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "light_gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_light_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "black"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_black"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "brown"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_brown"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "red"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_red"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "orange"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_orange"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "yellow"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_yellow"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "lime"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_lime"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "green"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_green"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "cyan"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_cyan"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "light_blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_light_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "purple"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_purple"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "magenta"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_magenta"
+      }
+    },
+    {
+      "when": {
+        "part": "single",
+        "lantern": "pink"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_single_pink"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "none"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "white"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_white"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "light_gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_light_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "black"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_black"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "brown"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_brown"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "red"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_red"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "orange"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_orange"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "yellow"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_yellow"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "lime"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_lime"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "green"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_green"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "cyan"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_cyan"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "light_blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_light_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "purple"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_purple"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "magenta"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_magenta"
+      }
+    },
+    {
+      "when": {
+        "part": "bottom",
+        "lantern": "pink"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_bottom_pink"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "none"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "white"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_white"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "light_gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_light_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "black"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_black"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "brown"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_brown"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "red"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_red"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "orange"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_orange"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "yellow"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_yellow"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "lime"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_lime"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "green"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_green"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "cyan"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_cyan"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "light_blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_light_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "purple"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_purple"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "magenta"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_magenta"
+      }
+    },
+    {
+      "when": {
+        "part": "middle",
+        "lantern": "pink"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_middle_pink"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "none"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "white"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_white"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "light_gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_light_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "gray"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_gray"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "black"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_black"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "brown"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_brown"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "red"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_red"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "orange"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_orange"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "yellow"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_yellow"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "lime"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_lime"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "green"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_green"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "cyan"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_cyan"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "light_blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_light_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "blue"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_blue"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "purple"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_purple"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "magenta"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_magenta"
+      }
+    },
+    {
+      "when": {
+        "part": "top",
+        "lantern": "pink"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_top_pink"
+      }
+    },
+    {
+      "when": {
+        "part": "single|top",
+        "star": "true"
+      },
+      "apply": {
+        "model": "zam:block/dwarf_elder_pine_star"
+      }
+    }
+  ]
+}

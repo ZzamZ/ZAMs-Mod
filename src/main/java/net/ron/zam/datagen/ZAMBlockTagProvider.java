@@ -43,7 +43,7 @@ public class ZAMBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         addBlocks(BlockTags.WALL_SIGNS, ZAMBlocks.ELDER_PINE_WALL_SIGN);
         addBlocks(BlockTags.CEILING_HANGING_SIGNS, ZAMBlocks.ELDER_PINE_HANGING_SIGN);
         addBlocks(BlockTags.WALL_HANGING_SIGNS, ZAMBlocks.ELDER_PINE_WALL_HANGING_SIGN);
-        addBlocks(BlockTags.FLOWER_POTS, ZAMBlocks.POTTED_ELDER_PINE_SAPLING);
+        addBlocks(BlockTags.FLOWER_POTS, ZAMBlocks.POTTED_ELDER_PINE_SAPLING, ZAMBlocks.POTTED_DWARF_ELDER_PINE);
         addBlocks(BlockTags.LEAVES, ZAMBlocks.ELDER_PINE_LEAVES);
         addBlocks(BlockTags.SAPLINGS, ZAMBlocks.ELDER_PINE_SAPLING);
         addBlocks(BlockTags.REPLACEABLE_BY_TREES, ZAMBlocks.ELDER_PINE_LEAVES, ZAMBlocks.ELDER_PINE_SAPLING);
@@ -73,7 +73,7 @@ public class ZAMBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         addBlocks(BlockTags.INFINIBURN_END, Blocks.RAW_COPPER_BLOCK);
 
         addBlocks(BlockTags.INSIDE_STEP_SOUND_BLOCKS, ZAMBlocks.PINECONE);
-        addBlocks(BlockTags.WASHED_AWAY_BY_FLUIDS, ZAMBlocks.PINECONE);
+        addBlocks(BlockTags.WASHED_AWAY_BY_FLUIDS, ZAMBlocks.PINECONE, ZAMBlocks.DWARF_ELDER_PINE);
 
         Blocks.COPPER_BLOCK.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
         Blocks.CHISELED_COPPER.forEach(block -> addBlocks(ZAMTags.COPPER_FIRE_BLOCKS, block));
