@@ -1,6 +1,6 @@
 {
-  "parent": "zam:block/template_dwarf_elder_pine_bottom",
+  "parent": "minecraft:block/cross",
   "textures": {
-    "plant": "zam:block/dwarf_elder_pine_bottom_orange"
+    "cross": "zam:block/dwarf_elder_pine_bottom_orange"
   }
 }
